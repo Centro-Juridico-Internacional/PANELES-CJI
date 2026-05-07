@@ -1,0 +1,49 @@
+---
+interface LogoCard {
+  imageSrc?: string;
+  imageAlt: string;
+  caption?: string;
+  cta: { label: string; href: string };
+}
+
+interface Props {
+  cards: readonly LogoCard[];
+}
+
+const { cards } = Astro.props;
+---
+
+<section class="mx-auto py-10 px-4 max-w-6xl sm:px-6 sm:py-12">
+  <ul class="grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
+    {
+      cards.map((card) => (
+        <li class="flex flex-col items-center gap-2 text-center">
+          <div class="aspect-square overflow-hidden w-full max-w-[140px] bg-slate-100 rounded-lg">
+            {card.imageSrc ? (
+              <img
+                src={card.imageSrc}
+                alt={card.imageAlt}
+                class="w-full h-full object-contain p-2"
+              />
+            ) : (
+              <div class="grid place-items-center p-2 h-full text-center text-xs text-slate-500">
+                {card.imageAlt}
+              </div>
+            )}
+          </div>
+          <a
+            href={card.cta.href}
+            class="text-sm font-medium text-sky-700 underline decoration-sky-700 underline-offset-2 hover:text-sky-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded"
+          >
+            {card.cta.label}
+          </a>
+          {card.caption && (
+            <span class="text-xs font-medium text-slate-700">
+              {card.caption}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

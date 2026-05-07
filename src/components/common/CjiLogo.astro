@@ -1,0 +1,29 @@
+---
+type CjiLogoSize = 'sm' | 'md' | 'lg' | 'xl';
+
+interface Props {
+  size?: CjiLogoSize;
+  class?: string;
+}
+
+const { size = 'lg', class: className } = Astro.props;
+
+const sizeClasses: Record<CjiLogoSize, string> = {
+  sm: 'h-12 w-12 text-xs rounded-md',
+  md: 'h-20 w-20 text-base rounded-lg',
+  lg: 'h-32 w-32 text-2xl rounded-lg',
+  xl: 'h-48 w-48 text-4xl rounded-xl',
+};
+---
+
+<div
+  class:list={[
+    'grid place-items-center font-bold tracking-tight text-white bg-emerald-700 shadow-2xl ring-4 ring-emerald-600/30',
+    sizeClasses[size],
+    className,
+  ]}
+  role="img"
+  aria-label="Centro Jurídico Internacional"
+>
+  CJI
+</div>

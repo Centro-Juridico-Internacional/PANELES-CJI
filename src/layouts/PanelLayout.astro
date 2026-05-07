@@ -1,0 +1,45 @@
+---
+import AllowlistGate from '@components/common/AllowlistGate.astro';
+import AuthGate from '@components/common/AuthGate.astro';
+import QuickLinksFooter from '@components/sections/QuickLinksFooter.astro';
+import { getDepartmentBySlug } from '@data/departments';
+import MainLayout from '@layouts/MainLayout.astro';
+
+interface Props {
+  slug: string;
+  title?: string;
+  description?: string;
+}
+
+const { slug, title, description } = Astro.props;
+
+const department = getDepartmentBySlug(slug);
+if (!department) {
+  throw new Error(`Departamento no encontrado: ${slug}`);
+}
+
+const finalTitle = title ?? `${department.name} · PANELES-CJI`;
+const finalDescription = description ?? department.description;
+const requiresAllowlist = department.access === 'allowlist';
+---
+
+<MainLayout title={finalTitle} description={finalDescription}>
+  <AuthGate>
+    {
+      requiresAllowlist ? (
+        <AllowlistGate
+          panelSlug={department.slug}
+          panelName={department.name}
+        >
+          <slot />
+          <QuickLinksFooter />
+        </AllowlistGate>
+      ) : (
+        <Fragment>
+          <slot />
+          <QuickLinksFooter />
+        </Fragment>
+      )
+    }
+  </AuthGate>
+</MainLayout>

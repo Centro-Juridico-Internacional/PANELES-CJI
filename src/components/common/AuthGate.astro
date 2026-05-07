@@ -1,0 +1,77 @@
+---
+import { ALLOWED_DOMAIN } from '@lib/infrastructure/firebase/auth';
+---
+
+<div data-auth-gate>
+  <div
+    data-auth-status="loading"
+    class="grid place-items-center min-h-[40vh] text-sm text-slate-500"
+  >
+    <p>Verificando acceso…</p>
+  </div>
+
+  <div data-auth-status="content" hidden>
+    <slot />
+  </div>
+
+  <div
+    data-auth-status="denied"
+    hidden
+    class="grid mx-auto place-items-center gap-3 px-4 py-16 max-w-md min-h-[40vh] text-center"
+  >
+    <h1 class="text-xl font-semibold text-slate-900">Acceso denegado</h1>
+    <p class="text-sm text-slate-600">
+      Tu cuenta no tiene acceso a esta plataforma. Solo se permiten cuentas
+      verificadas
+      <code class="font-mono text-xs">@{ALLOWED_DOMAIN}</code>.
+    </p>
+    <button
+      type="button"
+      data-auth-action="signout"
+      class="px-3 py-1.5 text-sm font-medium text-white bg-slate-900 rounded-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+    >
+      Cerrar sesión
+    </button>
+  </div>
+</div>
+
+<script>
+  import {
+    isUserAllowed,
+    onAuthStateChanged,
+    signOut,
+  } from '@lib/infrastructure/firebase/auth';
+
+  const root = document.querySelector<HTMLElement>('[data-auth-gate]');
+  if (root) {
+    const setStatus = (status: 'loading' | 'content' | 'denied') => {
+      root
+        .querySelectorAll<HTMLElement>('[data-auth-status]')
+        .forEach((element) => {
+          element.hidden = element.dataset.authStatus !== status;
+        });
+    };
+
+    onAuthStateChanged((user) => {
+      if (!user) {
+        const next = encodeURIComponent(
+          window.location.pathname + window.location.search,
+        );
+        window.location.replace(`/login?next=${next}`);
+        return;
+      }
+      if (!isUserAllowed(user)) {
+        setStatus('denied');
+        return;
+      }
+      setStatus('content');
+    });
+
+    root
+      .querySelector<HTMLButtonElement>('[data-auth-action="signout"]')
+      ?.addEventListener('click', async () => {
+        await signOut();
+        window.location.replace('/login');
+      });
+  }
+</script>

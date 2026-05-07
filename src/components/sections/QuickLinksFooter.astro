@@ -1,0 +1,33 @@
+---
+import { QUICK_LINKS } from '@data/quick-links';
+---
+
+<section class="border-t border-slate-200 bg-slate-50">
+  <nav
+    aria-label="Enlaces rápidos"
+    class="mx-auto py-6 px-4 max-w-6xl sm:px-6"
+  >
+    <ul class="flex flex-wrap justify-center gap-2 sm:gap-3">
+      {
+        QUICK_LINKS.map((link) => {
+          const isFeatured = link.variant === 'featured';
+          return (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'inline-block px-4 py-1.5 text-sm font-medium rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500',
+                  isFeatured
+                    ? 'bg-sky-700 text-white hover:bg-sky-800'
+                    : 'border border-sky-700 text-sky-700 hover:bg-sky-50',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</section>

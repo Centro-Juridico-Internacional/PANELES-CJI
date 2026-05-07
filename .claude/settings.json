@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($items = Get-ChildItem -Force; foreach \\($item in $items\\) { Write-Output $item.Name })",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(npx --version)",
+      "PowerShell(Move-Item -Path \".\\\\.claude\" -Destination \"..\\\\_claude_backup_panelescji\" -Force; Get-ChildItem -Force | ForEach-Object { Write-Output $_.Name })",
+      "PowerShell($items = Get-ChildItem -Force; if \\($items\\) { foreach \\($i in $items\\) { Write-Output $i.Name } } else { Write-Output \"EMPTY\" })",
+      "Read(//c/Users/USUARIO PC/Desktop/_claude_backup_panelescji/**)",
+      "PowerShell(Write-Output \"=== Local .claude ===\"; Get-ChildItem -Path \".\\\\.claude\" -Force | ForEach-Object { Write-Output $_.FullName }; Write-Output \"=== Backup ===\"; Get-ChildItem -Path \"..\\\\_claude_backup_panelescji\" -Force | ForEach-Object { Write-Output $_.FullName })",
+      "PowerShell(npx --yes create-astro@latest . --template minimal --install --no-git --typescript strict --skip-houston --yes 2>&1)",
+      "PowerShell(Get-ChildItem -Force | ForEach-Object { Write-Output \\(\"{0}`t{1}\" -f $_.Mode, $_.Name\\) })",
+      "PowerShell(Get-ChildItem -Path \".\\\\.claude\" -Force | ForEach-Object { Write-Output $_.FullName }; Write-Output \"---\"; Get-ChildItem -Path \".\\\\ossified-orbit\" -Force | ForEach-Object { Write-Output $_.Name })",
+      "PowerShell(Get-ChildItem -Path \".\\\\ossified-orbit\" -Force | ForEach-Object { Move-Item -Path $_.FullName -Destination \".\\\\\" -Force }; Remove-Item -Path \".\\\\ossified-orbit\" -Recurse -Force; Get-ChildItem -Force | ForEach-Object { Write-Output $_.Name })",
+      "PowerShell(try { Remove-Item -Path \".\\\\ossified-orbit\" -Recurse -Force -ErrorAction Stop; Write-Output \"REMOVED\" } catch { Write-Output \\(\"FAIL: \" + $_.Exception.Message\\) })",
+      "PowerShell(npm install --no-audit --no-fund --loglevel=error 2>&1)",
+      "PowerShell(npx astro add tailwind --yes 2>&1)",
+      "PowerShell(Get-ChildItem -Recurse -Force -File -Path \".\\\\src\", \".\\\\public\", \".\\\\astro.config.mjs\", \".\\\\tsconfig.json\" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch \"node_modules\" } | ForEach-Object { Write-Output $_.FullName.Replace\\(\\(Get-Location\\).Path, \".\"\\) })",
+      "PowerShell(npm run build 2>&1)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "PowerShell(try { $j = Get-Content -Raw .\\\\.claude\\\\settings.json | ConvertFrom-Json; Write-Output \\(\"OK | allow=\" + $j.permissions.allow.Count + \" ask=\" + $j.permissions.ask.Count + \" deny=\" + $j.permissions.deny.Count\\) } catch { Write-Output \\(\"BAD JSON: \" + $_.Exception.Message\\) })",
+      "PowerShell(try { $j = Get-Content -Raw .\\\\.claude\\\\settings.local.json | ConvertFrom-Json; Write-Output \\(\"OK | allow=\" + $j.permissions.allow.Count + \" ask=\" + $j.permissions.ask.Count + \" deny=\" + $j.permissions.deny.Count\\) } catch { Write-Output \\(\"BAD JSON: \" + $_.Exception.Message\\) })",
+      "PowerShell(git init 2>&1)",
+      "PowerShell(git check-ignore -v .claude/settings.local.json; Write-Output \"---contents .claude---\"; Get-ChildItem -Path .\\\\.claude -Force | ForEach-Object { Write-Output $_.Name })",
+      "WebFetch(domain:sites.google.com)",
+      "PowerShell(npx firebase deploy --only firestore:rules,hosting --project panales-cji 2>&1)",
+      "PowerShell(npx firebase deploy --only hosting --project panales-cji 2>&1)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\USUARIO PC\\Desktop\\PANELES-CJI\\.claude"
+    ]
+  }
+}

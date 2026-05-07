@@ -1,0 +1,29 @@
+---
+interface Action {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  actions: readonly Action[];
+}
+
+const { actions } = Astro.props;
+---
+
+<section class="bg-sky-700 text-white">
+  <div
+    class="grid mx-auto gap-2 px-4 max-w-6xl py-4 sm:grid-cols-2 sm:gap-4 sm:px-6"
+  >
+    {
+      actions.map((action) => (
+        <a
+          href={action.href}
+          class="block px-4 py-2 text-center text-sm font-medium text-white border border-white/60 rounded transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          {action.label}
+        </a>
+      ))
+    }
+  </div>
+</section>

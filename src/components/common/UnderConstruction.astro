@@ -1,0 +1,95 @@
+---
+interface Props {
+  panelName?: string;
+  returnHref?: string;
+  returnLabel?: string;
+}
+
+const {
+  panelName,
+  returnHref = '/',
+  returnLabel = 'Volver al inicio',
+} = Astro.props;
+---
+
+<section class="mx-auto py-16 px-4 max-w-2xl sm:px-6 sm:py-24">
+  <div
+    class="flex flex-col items-center gap-6 px-6 py-12 bg-white border border-slate-200 rounded-2xl shadow-sm text-center sm:px-12 sm:py-16"
+  >
+    <div
+      class="grid place-items-center h-20 w-20 text-amber-600 bg-amber-50 rounded-full ring-8 ring-amber-50/50"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="h-10 w-10"
+      >
+        <path d="M2 20h20" />
+        <path d="M14 20V8.4a1 1 0 0 0-.4-.8l-1.2-1a1 1 0 0 0-1.2 0L10 7.6a1 1 0 0 0-.4.8V20" />
+        <path d="M3 20V14a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6" />
+        <path d="M16 20v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3" />
+        <path d="M5 7l4-4 6 6" />
+      </svg>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        {panelName ?? 'Sección'}
+      </h1>
+      <p
+        class="inline-flex items-center justify-center gap-1.5 text-sm font-medium uppercase tracking-wider text-amber-700"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="h-3.5 w-3.5"
+        >
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+          <path
+            d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+          />
+        </svg>
+        En construcción
+      </p>
+    </div>
+
+    <p class="max-w-md text-base text-slate-600">
+      Estamos preparando esta sección. Vuelve pronto para acceder al contenido
+      completo.
+    </p>
+
+    <a
+      href={returnHref}
+      class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="h-4 w-4"
+      >
+        <path d="M19 12H5" />
+        <path d="m12 19-7-7 7-7" />
+      </svg>
+      {returnLabel}
+    </a>
+  </div>
+</section>

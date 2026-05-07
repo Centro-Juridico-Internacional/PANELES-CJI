@@ -1,0 +1,94 @@
+---
+import ActionBand from '@components/sections/ActionBand.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import LogoCardsGrid from '@components/sections/LogoCardsGrid.astro';
+import MediaSection from '@components/sections/MediaSection.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import PanelLayout from '@layouts/PanelLayout.astro';
+---
+
+<PanelLayout slug="recuperacion">
+  <HeroPanel slug="recuperacion" />
+  <PanelWelcome panelName="Recuperación" />
+
+  <MediaSection
+    title="Módulo de solicitud de órdenes"
+    imageAlt="Teléfono móvil con apps"
+    ctas={[
+      { label: 'Solicitud OS Telefónicas', href: '#' },
+      { label: 'Solicitud OS GENERAL', href: '#' },
+    ]}
+  />
+
+  <ActionBand
+    actions={[
+      { label: 'Calificar Órdenes (exclusivo líder)', href: '#' },
+      { label: 'Acceso Órdenes de Servicio Drive', href: '#' },
+    ]}
+  />
+
+  <MediaSection
+    title="Acceso almacenamiento Drive"
+    imageAlt="Google Drive"
+    ctas={[{ label: 'Órdenes de servicio · Buscar', href: '#' }]}
+  />
+
+  <MediaSection
+    title="Descargue liquidador de créditos al día"
+    imageAlt="Hoja de cálculo de liquidación"
+    ctas={[
+      {
+        label: 'Descargar liquidador Centro',
+        href: '#',
+        variant: 'link',
+      },
+    ]}
+  />
+
+  <MediaSection
+    title="Tour semanal · Gestión de órdenes"
+    imageAlt="Reporte semanal de gestión"
+    ctas={[{ label: 'Ingresar al Tour', href: '#', variant: 'link' }]}
+  />
+
+  <LogoCardsGrid
+    cards={[
+      {
+        caption: 'FREDERIC K',
+        imageAlt: 'Go Ely',
+        cta: { label: 'Ingresar', href: '#' },
+      },
+      {
+        caption: 'GABRIELA',
+        imageAlt: 'Acceso Sistema',
+        cta: { label: 'Ingresar', href: '#' },
+      },
+      {
+        caption: 'EXPEDIENTES',
+        imageAlt: 'Liquidador de pagos',
+        cta: { label: 'Descargar', href: '#' },
+      },
+      {
+        imageAlt: 'Google Drive',
+        cta: { label: 'INGRESAR', href: '#' },
+      },
+      {
+        imageAlt: 'Alfresco',
+        cta: { label: 'INGRESAR ALFRESCO', href: '#' },
+      },
+    ]}
+  />
+
+  <SheetsEmbed
+    src="https://docs.google.com/spreadsheets/d/PLACEHOLDER/pubhtml?widget=true&headers=false"
+    title="V.TOUR RECUPERACIÓN 2024"
+    height={520}
+  />
+
+  <MediaSection
+    title="Tour de gestión Frederick"
+    imageAlt="Vista del tour de gestión"
+    ctas={[{ label: 'Ingresar', href: '#', variant: 'link' }]}
+  />
+</PanelLayout>

@@ -1,0 +1,44 @@
+---
+import CjiLogo from '@components/common/CjiLogo.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import Infographic from '@components/sections/Infographic.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SlidesEmbed from '@components/sections/SlidesEmbed.astro';
+import SubmoduleGrid from '@components/sections/SubmoduleGrid.astro';
+import TwoColumn from '@components/sections/TwoColumn.astro';
+import { getDepartmentBySlug } from '@data/departments';
+import { VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID } from '@data/shared-embeds';
+import PanelLayout from '@layouts/PanelLayout.astro';
+
+const department = getDepartmentBySlug('juridica');
+const submodules = department?.submodules ?? [];
+---
+
+<PanelLayout slug="juridica">
+  <HeroPanel slug="juridica" />
+
+  <TwoColumn>
+    <Infographic
+      alt="+1200 clientes a nivel nacional · Mapa de Colombia"
+      caption="Más de 1200 clientes a nivel nacional"
+      aspect="16/9"
+    />
+    <div class="grid place-items-center">
+      <CjiLogo size="xl" />
+    </div>
+  </TwoColumn>
+
+  <TwoColumn>
+    <SlidesEmbed
+      presentationId={VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID}
+      title="Video recepción insignias"
+    />
+    <div class="grid place-items-center">
+      <CjiLogo size="xl" />
+    </div>
+  </TwoColumn>
+
+  <PanelWelcome panelName="Jurídica" />
+
+  <SubmoduleGrid panelSlug="juridica" submodules={submodules} />
+</PanelLayout>

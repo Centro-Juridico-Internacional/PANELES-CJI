@@ -1,0 +1,59 @@
+---
+---
+
+<div data-admin-gate>
+  <div
+    data-admin-status="loading"
+    class="grid place-items-center min-h-[40vh] text-sm text-slate-500"
+  >
+    <p>Verificando permisos…</p>
+  </div>
+
+  <div data-admin-status="content" hidden>
+    <slot />
+  </div>
+
+  <div
+    data-admin-status="denied"
+    hidden
+    class="grid mx-auto place-items-center gap-3 px-4 py-16 max-w-md min-h-[40vh] text-center"
+  >
+    <h1 class="text-xl font-semibold text-slate-900">Acceso restringido</h1>
+    <p class="text-sm text-slate-600">
+      Esta sección solo está disponible para administradores.
+    </p>
+    <a
+      href="/"
+      class="px-3 py-1.5 text-sm font-medium text-slate-700 border border-slate-300 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+    >
+      Volver al inicio
+    </a>
+  </div>
+</div>
+
+<script>
+  import { isSuperAdmin } from '@lib/application/access/check-admin';
+  import {
+    isUserAllowed,
+    onAuthStateChanged,
+  } from '@lib/infrastructure/firebase/auth';
+
+  const root = document.querySelector<HTMLElement>('[data-admin-gate]');
+  if (root) {
+    const setStatus = (status: 'loading' | 'content' | 'denied') => {
+      root
+        .querySelectorAll<HTMLElement>('[data-admin-status]')
+        .forEach((element) => {
+          element.hidden = element.dataset.adminStatus !== status;
+        });
+    };
+
+    onAuthStateChanged((user) => {
+      if (!user || !isUserAllowed(user)) {
+        setStatus('loading');
+        return;
+      }
+      setStatus(isSuperAdmin(user) ? 'content' : 'denied');
+    });
+  }
+</script>

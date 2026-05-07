@@ -1,0 +1,34 @@
+---
+interface Props {
+  presentationId: string;
+  title: string;
+  startSlide?: string;
+  delayMs?: number;
+}
+
+const {
+  presentationId,
+  title,
+  startSlide,
+  delayMs = 3000,
+} = Astro.props;
+
+const params = new URLSearchParams({
+  start: 'false',
+  loop: 'false',
+  delayms: String(delayMs),
+});
+if (startSlide) params.set('slide', startSlide);
+
+const src = `https://docs.google.com/presentation/d/${presentationId}/embed?${params.toString()}`;
+---
+
+<div class="aspect-video overflow-hidden bg-slate-100 rounded-lg shadow-sm">
+  <iframe
+    src={src}
+    title={title}
+    frameborder="0"
+    allowfullscreen
+    loading="lazy"
+    class="w-full h-full"></iframe>
+</div>

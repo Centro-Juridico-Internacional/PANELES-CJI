@@ -1,0 +1,41 @@
+---
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import Infographic from '@components/sections/Infographic.astro';
+import ModuleCard from '@components/sections/ModuleCard.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SlidesEmbed from '@components/sections/SlidesEmbed.astro';
+import TwoColumn from '@components/sections/TwoColumn.astro';
+import { VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID } from '@data/shared-embeds';
+import PanelLayout from '@layouts/PanelLayout.astro';
+---
+
+<PanelLayout slug="coordinacion-operativa">
+  <HeroPanel slug="coordinacion-operativa" />
+
+  <TwoColumn>
+    <Infographic
+      alt="Trayectoria y reconocimientos · 25 años · Forbes · Heroína · Revista Dinero"
+      caption="Trayectoria y reconocimientos"
+      aspect="16/9"
+    />
+    <ModuleCard
+      title="Módulo Coordinación"
+      imageAlt="Equipo Coordinación"
+      cta={{ label: 'INGRESAR MÓDULO', href: '#' }}
+    />
+  </TwoColumn>
+
+  <TwoColumn>
+    <SlidesEmbed
+      presentationId={VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID}
+      title="Video recepción insignias"
+    />
+    <ModuleCard
+      title="Módulo Coordinación Operativa"
+      imageAlt="Equipo Coordinación Operativa"
+      cta={{ label: 'INGRESAR MÓDULO', href: '#' }}
+    />
+  </TwoColumn>
+
+  <PanelWelcome panelName="Coordinación Operativa" />
+</PanelLayout>

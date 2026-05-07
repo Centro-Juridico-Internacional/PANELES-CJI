@@ -1,0 +1,82 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import { ALLOWED_DOMAIN } from '@lib/infrastructure/firebase/auth';
+---
+
+<MainLayout
+  title="Acceder · PANELES-CJI"
+  description="Acceso restringido a cuentas del dominio centrojuridicointernacional.com."
+>
+  <section
+    class="grid mx-auto place-items-center px-4 py-16 max-w-md min-h-[60vh]"
+  >
+    <div class="flex flex-col gap-4 w-full text-center">
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">
+        Acceder
+      </h1>
+      <p class="text-sm text-slate-600">
+        Inicia sesión con tu cuenta corporativa
+        <code class="font-mono text-xs">@{ALLOWED_DOMAIN}</code>.
+      </p>
+
+      <button
+        type="button"
+        data-login-button
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50"
+      >
+        <span data-login-label>Continuar con Google</span>
+      </button>
+
+      <p
+        data-login-error
+        hidden
+        role="alert"
+        class="text-sm text-rose-700"
+      >
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import {
+    isUserAllowed,
+    onAuthStateChanged,
+    signInWithGoogle,
+  } from '@lib/infrastructure/firebase/auth';
+
+  const button = document.querySelector<HTMLButtonElement>(
+    '[data-login-button]',
+  );
+  const label = document.querySelector<HTMLElement>('[data-login-label]');
+  const errorBox = document.querySelector<HTMLElement>('[data-login-error]');
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedNext = params.get('next');
+  const next =
+    requestedNext && requestedNext.startsWith('/') ? requestedNext : '/';
+
+  onAuthStateChanged((user) => {
+    if (user && isUserAllowed(user)) {
+      window.location.replace(next);
+    }
+  });
+
+  if (button && label && errorBox) {
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      label.textContent = 'Autenticando…';
+      errorBox.hidden = true;
+      try {
+        await signInWithGoogle();
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Error inesperado.';
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+        button.disabled = false;
+        label.textContent = 'Continuar con Google';
+      }
+    });
+  }
+</script>

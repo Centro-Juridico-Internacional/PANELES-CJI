@@ -1,0 +1,74 @@
+---
+interface Props {
+  panelSlug: string;
+  panelName: string;
+}
+
+const { panelSlug, panelName } = Astro.props;
+---
+
+<div
+  data-allowlist-gate
+  data-panel-slug={panelSlug}
+  data-panel-name={panelName}
+>
+  <div
+    data-allowlist-status="loading"
+    class="grid place-items-center min-h-[40vh] text-sm text-slate-500"
+  >
+    <p>Verificando permisos del panel…</p>
+  </div>
+
+  <div data-allowlist-status="content" hidden>
+    <slot />
+  </div>
+
+  <div
+    data-allowlist-status="denied"
+    hidden
+    class="grid mx-auto place-items-center gap-3 px-4 py-16 max-w-md min-h-[40vh] text-center"
+  >
+    <h1 class="text-xl font-semibold text-slate-900">Acceso restringido</h1>
+    <p class="text-sm text-slate-600">
+      Tu cuenta no tiene permiso para acceder al panel <strong>{panelName}</strong>.
+      Si necesitas acceso, contacta al administrador.
+    </p>
+    <a
+      href="/"
+      class="px-3 py-1.5 text-sm font-medium text-slate-700 border border-slate-300 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+    >
+      Volver al inicio
+    </a>
+  </div>
+</div>
+
+<script>
+  import { isUserAllowed, onAuthStateChanged } from '@lib/infrastructure/firebase/auth';
+  import { isUserInPanelAllowlist } from '@lib/application/access/check-allowlist';
+
+  const root = document.querySelector<HTMLElement>('[data-allowlist-gate]');
+  if (root) {
+    const panelSlug = root.dataset.panelSlug ?? '';
+
+    const setStatus = (status: 'loading' | 'content' | 'denied') => {
+      root
+        .querySelectorAll<HTMLElement>('[data-allowlist-status]')
+        .forEach((element) => {
+          element.hidden = element.dataset.allowlistStatus !== status;
+        });
+    };
+
+    onAuthStateChanged(async (user) => {
+      if (!user || !isUserAllowed(user) || !user.email) {
+        setStatus('loading');
+        return;
+      }
+      try {
+        const allowed = await isUserInPanelAllowlist(panelSlug, user.email);
+        setStatus(allowed ? 'content' : 'denied');
+      } catch {
+        setStatus('denied');
+      }
+    });
+  }
+</script>

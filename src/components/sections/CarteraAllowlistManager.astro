@@ -1,0 +1,230 @@
+---
+import { ALLOWED_DOMAIN } from '@lib/domain/access';
+---
+
+<section
+  data-cartera-manager
+  class="p-6 bg-white border border-slate-200 rounded-xl"
+>
+  <header class="mb-5">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900">
+      Allowlist · Panel Cartera
+    </h2>
+    <p class="mt-1 text-sm text-slate-600">
+      Solo los usuarios listados pueden acceder al panel Cartera. El email debe
+      pertenecer al dominio
+      <code class="font-mono text-xs">@{ALLOWED_DOMAIN}</code>.
+    </p>
+  </header>
+
+  <form
+    data-cartera-form
+    class="flex flex-col mb-4 gap-2 sm:flex-row sm:items-end"
+  >
+    <label class="flex flex-col flex-1 gap-1 text-sm">
+      <span class="font-medium text-slate-700">Añadir email</span>
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="off"
+        placeholder={`usuario@${ALLOWED_DOMAIN}`}
+        class="px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-md placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+      />
+    </label>
+    <button
+      type="submit"
+      class="px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50"
+    >
+      Añadir
+    </button>
+  </form>
+
+  <p
+    data-cartera-feedback
+    hidden
+    role="status"
+    class="mb-4 px-3 py-2 text-sm rounded-md"
+  >
+  </p>
+
+  <div
+    data-cartera-loading
+    class="px-3 py-6 text-center text-sm text-slate-500"
+  >
+    Cargando allowlist…
+  </div>
+
+  <ul data-cartera-list hidden class="flex flex-col gap-2"></ul>
+
+  <p
+    data-cartera-empty
+    hidden
+    class="px-3 py-6 bg-slate-50 border border-dashed border-slate-300 rounded-md text-center text-sm text-slate-600"
+  >
+    Aún no hay usuarios autorizados.
+  </p>
+</section>
+
+<script>
+  import { ALLOWED_DOMAIN } from '@lib/domain/access';
+  import {
+    addToCarteraAllowlist,
+    listCarteraAllowlist,
+    removeFromCarteraAllowlist,
+    type AllowlistEntry,
+  } from '@lib/application/access/manage-allowlist';
+  import { isSuperAdmin } from '@lib/application/access/check-admin';
+  import {
+    getAuthInstance,
+    onAuthStateChanged,
+  } from '@lib/infrastructure/firebase/auth';
+
+  const root = document.querySelector<HTMLElement>('[data-cartera-manager]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-cartera-form]');
+    const input = form?.querySelector<HTMLInputElement>('input[name="email"]');
+    const submit = form?.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    const feedback = root.querySelector<HTMLElement>('[data-cartera-feedback]');
+    const list = root.querySelector<HTMLUListElement>('[data-cartera-list]');
+    const empty = root.querySelector<HTMLElement>('[data-cartera-empty]');
+    const loading = root.querySelector<HTMLElement>('[data-cartera-loading]');
+
+    const showFeedback = (
+      message: string,
+      kind: 'success' | 'error' | 'info',
+    ) => {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.hidden = false;
+      feedback.className =
+        'mb-4 px-3 py-2 text-sm rounded-md ' +
+        (kind === 'success'
+          ? 'bg-emerald-50 text-emerald-800'
+          : kind === 'error'
+            ? 'bg-rose-50 text-rose-800'
+            : 'bg-slate-50 text-slate-700');
+    };
+
+    const renderList = (entries: AllowlistEntry[]) => {
+      if (!list || !empty || !loading) return;
+      loading.hidden = true;
+      if (entries.length === 0) {
+        list.hidden = true;
+        empty.hidden = false;
+        list.innerHTML = '';
+        return;
+      }
+      empty.hidden = true;
+      list.hidden = false;
+      list.innerHTML = entries
+        .map((entry) => {
+          const meta =
+            entry.addedAt && entry.addedBy
+              ? `Añadido por ${entry.addedBy} · ${entry.addedAt.toLocaleDateString()}`
+              : entry.addedBy
+                ? `Añadido por ${entry.addedBy}`
+                : '';
+          return `
+            <li class="flex items-center justify-between gap-3 px-3 py-2 bg-slate-50 border border-slate-200 rounded-md">
+              <div class="flex flex-col min-w-0">
+                <span class="text-sm font-medium text-slate-900 truncate">${escapeHtml(entry.email)}</span>
+                ${meta ? `<span class="text-xs text-slate-500 truncate">${escapeHtml(meta)}</span>` : ''}
+              </div>
+              <button
+                type="button"
+                data-remove-email="${escapeHtml(entry.email)}"
+                class="px-2 py-1 text-xs font-medium text-rose-700 border border-rose-300 rounded-md transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+              >
+                Quitar
+              </button>
+            </li>
+          `;
+        })
+        .join('');
+    };
+
+    const refresh = async () => {
+      if (!loading) return;
+      loading.hidden = false;
+      try {
+        const entries = await listCarteraAllowlist();
+        renderList(entries);
+      } catch (error) {
+        showFeedback(
+          error instanceof Error
+            ? error.message
+            : 'No se pudo cargar la allowlist.',
+          'error',
+        );
+        loading.hidden = true;
+      }
+    };
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!input || !submit) return;
+      const value = input.value.trim().toLowerCase();
+      if (!value.endsWith(`@${ALLOWED_DOMAIN}`)) {
+        showFeedback(
+          `El email debe ser del dominio @${ALLOWED_DOMAIN}.`,
+          'error',
+        );
+        return;
+      }
+      const adminEmail = getAuthInstance().currentUser?.email ?? 'unknown';
+      submit.disabled = true;
+      try {
+        await addToCarteraAllowlist(value, adminEmail);
+        showFeedback(`Añadido ${value}.`, 'success');
+        input.value = '';
+        await refresh();
+      } catch (error) {
+        showFeedback(
+          error instanceof Error ? error.message : 'No se pudo añadir.',
+          'error',
+        );
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    list?.addEventListener('click', async (event) => {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('[data-remove-email]');
+      if (!button) return;
+      const email = button.dataset.removeEmail;
+      if (!email) return;
+      if (!window.confirm(`¿Quitar acceso a ${email}?`)) return;
+      button.disabled = true;
+      try {
+        await removeFromCarteraAllowlist(email);
+        showFeedback(`Eliminado ${email}.`, 'success');
+        await refresh();
+      } catch (error) {
+        button.disabled = false;
+        showFeedback(
+          error instanceof Error ? error.message : 'No se pudo eliminar.',
+          'error',
+        );
+      }
+    });
+
+    onAuthStateChanged(async (user) => {
+      if (isSuperAdmin(user)) {
+        await refresh();
+      }
+    });
+  }
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+</script>

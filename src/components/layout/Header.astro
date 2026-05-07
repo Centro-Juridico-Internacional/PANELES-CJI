@@ -1,0 +1,351 @@
+---
+import { DEPARTMENTS } from '@data/departments';
+
+interface NavItem {
+  href: string;
+  label: string;
+  isActive: boolean;
+}
+
+const currentPath = Astro.url.pathname;
+const isLoginPage =
+  currentPath === '/login' || currentPath.startsWith('/login/');
+const isAdminPage =
+  currentPath === '/admin' || currentPath.startsWith('/admin/');
+
+const isPathActive = (href: string): boolean =>
+  currentPath === href || currentPath === `${href}/`;
+
+const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
+  href: `/${department.slug}`,
+  label: department.name,
+  isActive: isPathActive(`/${department.slug}`),
+}));
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur"
+>
+  <div class="mx-auto px-4 max-w-7xl sm:px-6">
+    <div class="flex items-center justify-between gap-4 h-14">
+      <a href="/" class="flex items-center gap-2 shrink-0 text-slate-900">
+        <span
+          class="grid place-items-center h-8 w-8 text-xs font-bold text-white bg-slate-900 rounded-md"
+        >
+          CJI
+        </span>
+        <span class="text-sm font-semibold tracking-tight">PANELES-CJI</span>
+      </a>
+
+      {
+        !isLoginPage && (
+          <Fragment>
+            <nav
+              class="hidden flex-1 justify-center lg:flex"
+              aria-label="Paneles"
+            >
+              <ul class="flex items-center gap-0.5 text-sm">
+                {navItems.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class:list={[
+                        'block rounded-md px-2.5 py-1.5 transition-colors',
+                        item.isActive
+                          ? 'bg-slate-900 text-white'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                      ]}
+                      aria-current={item.isActive ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                <li data-desktop-admin-link hidden>
+                  <a
+                    href="/admin"
+                    class:list={[
+                      'block rounded-md px-2.5 py-1.5 transition-colors',
+                      isAdminPage
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                    ]}
+                    aria-current={isAdminPage ? 'page' : undefined}
+                  >
+                    Admin
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <div
+              data-desktop-auth
+              hidden
+              class="hidden items-center gap-2 lg:flex"
+            >
+              <div class="flex items-center gap-2 px-2 py-1 bg-slate-50 border border-slate-200 rounded-full">
+                <span class="grid place-items-center h-6 w-6 text-[10px] font-semibold text-white bg-slate-700 rounded-full">
+                  <span data-desktop-initial />
+                </span>
+                <span
+                  data-desktop-username
+                  class="text-sm font-medium text-slate-700 max-w-[16ch] truncate"
+                />
+              </div>
+              <button
+                type="button"
+                data-desktop-signout
+                class="px-2.5 py-1 text-xs font-medium text-slate-700 border border-slate-300 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              >
+                Salir
+              </button>
+            </div>
+
+            <button
+              type="button"
+              data-menu-toggle
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              aria-label="Abrir menú"
+              class="grid place-items-center h-9 w-9 text-slate-700 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 xl:hidden"
+            >
+              <svg
+                data-menu-icon-open
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+                class="h-5 w-5"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <svg
+                data-menu-icon-close
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+                class="hidden h-5 w-5"
+              >
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="6" y1="18" x2="18" y2="6" />
+              </svg>
+            </button>
+          </Fragment>
+        )
+      }
+    </div>
+
+    {
+      !isLoginPage && (
+        <div
+          id="mobile-menu"
+          data-mobile-menu
+          hidden
+          class="border-t border-slate-200 py-3 xl:hidden"
+        >
+          <nav aria-label="Paneles">
+            <ul class="flex flex-col gap-1 text-sm">
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'block rounded-md px-3 py-2 transition-colors',
+                      item.isActive
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-700 hover:bg-slate-100',
+                    ]}
+                    aria-current={item.isActive ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li data-mobile-admin-link hidden>
+                <a
+                  href="/admin"
+                  class:list={[
+                    'block rounded-md px-3 py-2 transition-colors',
+                    isAdminPage
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-700 hover:bg-slate-100',
+                  ]}
+                  aria-current={isAdminPage ? 'page' : undefined}
+                >
+                  Admin
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div
+            data-mobile-auth
+            hidden
+            class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-slate-200"
+          >
+            <div class="flex items-center gap-2 min-w-0 px-3">
+              <span class="grid place-items-center h-7 w-7 text-xs font-semibold text-white bg-slate-700 rounded-full shrink-0">
+                <span data-mobile-initial />
+              </span>
+              <span
+                data-mobile-username
+                class="text-sm font-medium text-slate-700 truncate"
+              />
+            </div>
+            <button
+              type="button"
+              data-mobile-signout
+              class="px-2.5 py-1 text-xs font-medium text-slate-700 border border-slate-300 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 shrink-0"
+            >
+              Salir
+            </button>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  import type { User } from 'firebase/auth';
+
+  import { isSuperAdmin } from '@lib/application/access/check-admin';
+  import {
+    isUserAllowed,
+    onAuthStateChanged,
+    signOut,
+  } from '@lib/infrastructure/firebase/auth';
+
+  const menuToggle = document.querySelector<HTMLButtonElement>(
+    '[data-menu-toggle]',
+  );
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const iconOpen = document.querySelector<HTMLElement>('[data-menu-icon-open]');
+  const iconClose = document.querySelector<HTMLElement>(
+    '[data-menu-icon-close]',
+  );
+
+  const setMenuOpen = (open: boolean) => {
+    if (!menuToggle || !menu) return;
+    menu.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(!!menu?.hidden);
+  });
+
+  menu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  const desktopAuth = document.querySelector<HTMLElement>('[data-desktop-auth]');
+  const desktopUsername = document.querySelector<HTMLElement>(
+    '[data-desktop-username]',
+  );
+  const desktopInitial = document.querySelector<HTMLElement>(
+    '[data-desktop-initial]',
+  );
+  const desktopAdminLink = document.querySelector<HTMLElement>(
+    '[data-desktop-admin-link]',
+  );
+  const desktopSignout = document.querySelector<HTMLButtonElement>(
+    '[data-desktop-signout]',
+  );
+
+  const mobileAuth = document.querySelector<HTMLElement>('[data-mobile-auth]');
+  const mobileUsername = document.querySelector<HTMLElement>(
+    '[data-mobile-username]',
+  );
+  const mobileInitial = document.querySelector<HTMLElement>(
+    '[data-mobile-initial]',
+  );
+  const mobileAdminLink = document.querySelector<HTMLElement>(
+    '[data-mobile-admin-link]',
+  );
+  const mobileSignout = document.querySelector<HTMLButtonElement>(
+    '[data-mobile-signout]',
+  );
+
+  const usernameFromEmail = (email: string): string =>
+    email.split('@')[0] ?? email;
+  const initialFromEmail = (email: string): string =>
+    (email[0] ?? '?').toUpperCase();
+
+  const CACHE_EMAIL = 'cji_header_email';
+  const CACHE_ADMIN = 'cji_header_admin';
+
+  const renderAuthUI = (
+    email: string | null,
+    isAdmin: boolean,
+  ) => {
+    if (email) {
+      const username = usernameFromEmail(email);
+      const initial = initialFromEmail(email);
+
+      if (desktopAuth) desktopAuth.hidden = false;
+      if (desktopUsername) desktopUsername.textContent = username;
+      if (desktopInitial) desktopInitial.textContent = initial;
+
+      if (mobileAuth) mobileAuth.hidden = false;
+      if (mobileUsername) mobileUsername.textContent = username;
+      if (mobileInitial) mobileInitial.textContent = initial;
+    } else {
+      if (desktopAuth) desktopAuth.hidden = true;
+      if (mobileAuth) mobileAuth.hidden = true;
+    }
+
+    if (desktopAdminLink) desktopAdminLink.hidden = !isAdmin;
+    if (mobileAdminLink) mobileAdminLink.hidden = !isAdmin;
+  };
+
+  // Aplica el último estado conocido de inmediato (sincronizado con
+  // localStorage) para evitar el "jump" mientras Firebase resuelve el
+  // estado de auth en cada navegación.
+  try {
+    const cachedEmail = localStorage.getItem(CACHE_EMAIL);
+    const cachedAdmin = localStorage.getItem(CACHE_ADMIN) === 'true';
+    if (cachedEmail) renderAuthUI(cachedEmail, cachedAdmin);
+  } catch {
+    // localStorage puede fallar en modo privado; no es crítico.
+  }
+
+  onAuthStateChanged((user: User | null) => {
+    const isAuthed = !!(user && isUserAllowed(user) && user.email);
+    const email = isAuthed ? (user?.email ?? null) : null;
+    const isAdmin = isSuperAdmin(user);
+
+    renderAuthUI(email, isAdmin);
+
+    try {
+      if (email) {
+        localStorage.setItem(CACHE_EMAIL, email);
+        localStorage.setItem(CACHE_ADMIN, String(isAdmin));
+      } else {
+        localStorage.removeItem(CACHE_EMAIL);
+        localStorage.removeItem(CACHE_ADMIN);
+      }
+    } catch {
+      // localStorage puede fallar en modo privado; no es crítico.
+    }
+  });
+
+  const handleSignout = async () => {
+    await signOut();
+    window.location.replace('/login');
+  };
+
+  desktopSignout?.addEventListener('click', handleSignout);
+  mobileSignout?.addEventListener('click', handleSignout);
+</script>

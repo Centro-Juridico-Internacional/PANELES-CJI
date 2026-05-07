@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Política: deny-all por defecto. Cada colección activa explicita
+// quién puede leer/escribir y bajo qué condiciones.
+//
+// Roles:
+//   - Usuario autorizado: cuenta @centrojuridicointernacional.com verificada.
+//   - Super-admin: email exacto desarrollo1@centrojuridicointernacional.com.
+//     Único con permisos de escritura sobre `accessControl/*`.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isFromAllowedDomain() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('.+@centrojuridicointernacional[.]com$');
+    }
+
+    function isSuperAdmin() {
+      return isFromAllowedDomain()
+        && request.auth.token.email.lower() == 'desarrollo1@centrojuridicointernacional.com';
+    }
+
+    // Allowlist por panel: accessControl/{panelSlug}/emails/{emailLowercased}.
+    // - Cualquier usuario del dominio puede consultar SU propio doc (self-check).
+    // - El super-admin puede leer, listar y escribir todo.
+    match /accessControl/{panel}/emails/{email} {
+      allow get: if isFromAllowedDomain()
+        && request.auth.token.email.lower() == email;
+      allow read, write: if isSuperAdmin();
+    }
+
+    // Default deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

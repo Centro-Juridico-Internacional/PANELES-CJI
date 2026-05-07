@@ -1,0 +1,23 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  height?: number;
+}
+
+const { src, title, height = 480 } = Astro.props;
+---
+
+<section class="mx-auto py-8 px-4 max-w-6xl sm:px-6 sm:py-10">
+  <div
+    class="overflow-hidden bg-white border border-slate-200 rounded-lg shadow-sm"
+  >
+    <iframe
+      src={src}
+      title={title}
+      style={`height: ${height}px;`}
+      frameborder="0"
+      loading="lazy"
+      class="block w-full"></iframe>
+  </div>
+</section>
