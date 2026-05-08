@@ -2,11 +2,16 @@
 import { QUICK_LINKS } from '@data/quick-links';
 ---
 
-<section class="border-t border-slate-200 bg-slate-50">
+<section class="border-t border-cream-200 bg-cream-100">
   <nav
     aria-label="Enlaces rápidos"
-    class="mx-auto py-6 px-4 max-w-6xl sm:px-6"
+    class="mx-auto py-8 px-6 max-w-6xl"
   >
+    <p
+      class="text-center mb-4 text-[10px] font-medium tracking-[0.28em] uppercase text-gold-700"
+    >
+      Recursos
+    </p>
     <ul class="flex flex-wrap justify-center gap-2 sm:gap-3">
       {
         QUICK_LINKS.map((link) => {
@@ -15,11 +20,13 @@ import { QUICK_LINKS } from '@data/quick-links';
             <li>
               <a
                 href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 class:list={[
-                  'inline-block px-4 py-1.5 text-sm font-medium rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500',
+                  'inline-flex items-center px-4 py-2 text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500',
                   isFeatured
-                    ? 'bg-sky-700 text-white hover:bg-sky-800'
-                    : 'border border-sky-700 text-sky-700 hover:bg-sky-50',
+                    ? 'bg-forest-900 text-cream-50 hover:bg-forest-800'
+                    : 'border border-forest-900/30 text-forest-800 hover:border-gold-500 hover:text-forest-900',
                 ]}
               >
                 {link.label}

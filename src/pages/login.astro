@@ -1,69 +1,128 @@
 ---
+import { Image } from 'astro:assets';
+
 import MainLayout from '@layouts/MainLayout.astro';
 import { ALLOWED_DOMAIN } from '@lib/infrastructure/firebase/auth';
+import familiaImg from '@assets/familiaIMG.webp';
 ---
 
 <MainLayout
   title="Acceder · PANELES-CJI"
   description="Acceso restringido a cuentas del dominio centrojuridicointernacional.com."
 >
-  <section
-    class="grid mx-auto place-items-center px-4 py-16 max-w-md min-h-[60vh]"
-  >
-    <div class="flex flex-col gap-4 w-full text-center">
-      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">
-        Acceder
-      </h1>
-      <p class="text-sm text-slate-600">
-        Inicia sesión con tu cuenta corporativa
-        <code class="font-mono text-xs">@{ALLOWED_DOMAIN}</code>.
-      </p>
+  <section class="relative grid place-items-center min-h-[80vh] px-6 py-16 sm:py-24">
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+      <Image
+        src={familiaImg}
+        alt=""
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        loading="eager"
+        decoding="async"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-forest-950/65"></div>
+    </div>
 
-      <button
-        type="button"
-        data-login-button
-        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50"
-      >
-        <span data-login-label>Continuar con Google</span>
-      </button>
+    <div
+      class="w-full max-w-md p-8 bg-cream-50/95 backdrop-blur-sm shadow-2xl ring-1 ring-gold-500/30 sm:p-10"
+    >
+      <div class="flex flex-col gap-6 text-center">
+        <div class="flex flex-col gap-2">
+          <p
+            class="text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+          >
+            Centro Jurídico Internacional
+          </p>
+          <h1
+            class="font-serif text-4xl font-medium tracking-tight text-forest-900 sm:text-5xl"
+          >
+            Acceder
+          </h1>
+          <div class="flex justify-center mt-2">
+            <span class="block h-px w-12 bg-gold-500"></span>
+          </div>
+        </div>
 
-      <p
-        data-login-error
-        hidden
-        role="alert"
-        class="text-sm text-rose-700"
-      >
-      </p>
+        <p class="text-base text-forest-700/85">
+          Inicia sesión con tu cuenta corporativa
+          <span class="font-medium text-forest-900">@{ALLOWED_DOMAIN}</span>.
+        </p>
+
+        <button
+          type="button"
+          data-login-button
+          class="inline-flex items-center justify-center gap-3 px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:opacity-50"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="h-4 w-4 text-gold-400"
+          >
+            <path d="M12 2v4" />
+            <path d="m6.31 6.31 2.83 2.83" />
+            <path d="M2 12h4" />
+            <path d="m6.31 17.69 2.83-2.83" />
+            <path d="M12 18v4" />
+            <path d="m17.69 17.69-2.83-2.83" />
+            <path d="M22 12h-4" />
+            <path d="m17.69 6.31-2.83 2.83" />
+          </svg>
+          <span data-login-label>Continuar con Google</span>
+        </button>
+
+        <p
+          data-login-error
+          hidden
+          role="alert"
+          class="text-sm text-red-700 bg-red-50 px-4 py-3 border border-red-200"
+        >
+        </p>
+      </div>
     </div>
   </section>
 </MainLayout>
 
 <script>
+  import type { Unsubscribe } from 'firebase/auth';
+
   import {
     isUserAllowed,
     onAuthStateChanged,
     signInWithGoogle,
   } from '@lib/infrastructure/firebase/auth';
 
-  const button = document.querySelector<HTMLButtonElement>(
-    '[data-login-button]',
-  );
-  const label = document.querySelector<HTMLElement>('[data-login-label]');
-  const errorBox = document.querySelector<HTMLElement>('[data-login-error]');
+  let cleanup: (() => void) | null = null;
 
-  const params = new URLSearchParams(window.location.search);
-  const requestedNext = params.get('next');
-  const next =
-    requestedNext && requestedNext.startsWith('/') ? requestedNext : '/';
+  function setupLogin(): void {
+    cleanup?.();
+    cleanup = null;
 
-  onAuthStateChanged((user) => {
-    if (user && isUserAllowed(user)) {
-      window.location.replace(next);
-    }
-  });
+    const button = document.querySelector<HTMLButtonElement>(
+      '[data-login-button]',
+    );
+    const label = document.querySelector<HTMLElement>('[data-login-label]');
+    const errorBox = document.querySelector<HTMLElement>('[data-login-error]');
+    if (!button || !label || !errorBox) return;
 
-  if (button && label && errorBox) {
-    button.addEventListener('click', async () => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedNext = params.get('next');
+    const next =
+      requestedNext && requestedNext.startsWith('/') ? requestedNext : '/';
+
+    const unsub: Unsubscribe = onAuthStateChanged((user) => {
+      if (user && isUserAllowed(user)) {
+        window.location.replace(next);
+      }
+    });
+
+    const handleClick = async () => {
       button.disabled = true;
       label.textContent = 'Autenticando…';
       errorBox.hidden = true;
@@ -77,6 +136,14 @@ import { ALLOWED_DOMAIN } from '@lib/infrastructure/firebase/auth';
         button.disabled = false;
         label.textContent = 'Continuar con Google';
       }
-    });
+    };
+    button.addEventListener('click', handleClick);
+
+    cleanup = () => {
+      unsub();
+      button.removeEventListener('click', handleClick);
+    };
   }
+
+  document.addEventListener('astro:page-load', setupLogin);
 </script>

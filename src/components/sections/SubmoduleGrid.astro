@@ -9,26 +9,35 @@ interface Props {
 const { panelSlug, submodules } = Astro.props;
 ---
 
-<section class="mx-auto py-10 px-4 max-w-6xl sm:px-6 sm:py-12">
+<section class="mx-auto py-12 px-6 max-w-6xl sm:py-16">
+  <p
+    class="text-center mb-8 text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+  >
+    Módulos del panel
+  </p>
   <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
     {
       submodules.map((submodule) => (
         <li>
           <a
             href={`/${panelSlug}/${submodule.slug}`}
-            class="group flex flex-col gap-3 focus-visible:outline-none"
+            class="group flex flex-col gap-4 focus-visible:outline-none"
           >
-            <div class="aspect-square overflow-hidden bg-slate-100 rounded-lg ring-1 ring-slate-200 transition-all group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-sky-500">
-              <div class="grid place-items-center h-full text-sm text-slate-400">
-                {submodule.name}
+            <div class="aspect-square overflow-hidden bg-cream-100 border border-cream-200 transition-all group-hover:border-gold-500/60 group-hover:shadow-[0_8px_24px_rgba(15,42,31,0.08)]">
+              <div class="grid place-items-center h-full px-4 text-center">
+                <span class="font-serif italic text-sm text-forest-700/50">
+                  {submodule.name}
+                </span>
               </div>
             </div>
-            <h3 class="text-center text-base font-semibold text-slate-800 sm:text-lg">
-              {submodule.name}
-            </h3>
-            <span class="block px-4 py-2.5 text-center text-sm font-medium text-white bg-sky-700 rounded transition-colors group-hover:bg-sky-800">
-              INGRESAR MÓDULO
-            </span>
+            <div class="flex flex-col gap-3">
+              <h3 class="text-center font-serif text-xl font-medium text-forest-900 sm:text-2xl">
+                {submodule.name}
+              </h3>
+              <span class="inline-flex items-center justify-center px-4 py-2.5 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 bg-forest-900 transition-colors group-hover:bg-forest-800">
+                Ingresar módulo
+              </span>
+            </div>
           </a>
         </li>
       ))

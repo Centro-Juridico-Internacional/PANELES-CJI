@@ -1,0 +1,44 @@
+---
+const FOOTER_URL = 'https://pagina-principal-cji.vercel.app/shared-footer';
+const FOOTER_ORIGIN = 'https://pagina-principal-cji.vercel.app';
+---
+
+<div class="w-full" transition:persist="shared-footer">
+  <iframe
+    src={FOOTER_URL}
+    title="Pie de página · Centro Jurídico Internacional"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    data-shared-footer
+    data-shared-footer-origin={FOOTER_ORIGIN}
+    class="block w-full h-400 border-0 sm:h-325 md:h-238 lg:h-212"
+  ></iframe>
+</div>
+
+<script>
+  const iframe = document.querySelector<HTMLIFrameElement>(
+    '[data-shared-footer]',
+  );
+  const expectedOrigin = iframe?.dataset.sharedFooterOrigin;
+
+  if (iframe && expectedOrigin) {
+    // Si la página embebida implementa el handshake
+    // window.parent.postMessage({ type: 'height', value: <px> }, '*'),
+    // ajustamos la altura del iframe automáticamente. Verificamos
+    // origin para evitar que cualquier otra ventana mande mensajes.
+    window.addEventListener('message', (event) => {
+      if (event.origin !== expectedOrigin) return;
+      const data = event.data;
+      if (
+        typeof data === 'object' &&
+        data !== null &&
+        'type' in data &&
+        (data as { type: unknown }).type === 'height' &&
+        'value' in data &&
+        typeof (data as { value: unknown }).value === 'number'
+      ) {
+        iframe.style.height = `${(data as { value: number }).value}px`;
+      }
+    });
+  }
+</script>

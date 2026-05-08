@@ -17,20 +17,20 @@ export interface AllowlistEntry {
   addedBy?: string;
 }
 
-const CARTERA_COLLECTION_PATH = ['accessControl', 'cartera', 'emails'] as const;
-
-function carteraCollection() {
+function panelAllowlistCollection(panelSlug: string) {
   const db = getFirestoreInstance();
-  return collection(db, ...CARTERA_COLLECTION_PATH);
+  return collection(db, 'accessControl', panelSlug, 'emails');
 }
 
-function carteraDoc(email: string) {
+function panelAllowlistDoc(panelSlug: string, email: string) {
   const db = getFirestoreInstance();
-  return doc(db, ...CARTERA_COLLECTION_PATH, email.toLowerCase());
+  return doc(db, 'accessControl', panelSlug, 'emails', email.toLowerCase());
 }
 
-export async function listCarteraAllowlist(): Promise<AllowlistEntry[]> {
-  const snap = await getDocs(carteraCollection());
+export async function listAllowlist(
+  panelSlug: string,
+): Promise<AllowlistEntry[]> {
+  const snap = await getDocs(panelAllowlistCollection(panelSlug));
   return snap.docs
     .map((document) => {
       const data = document.data();
@@ -44,19 +44,23 @@ export async function listCarteraAllowlist(): Promise<AllowlistEntry[]> {
     .sort((a, b) => a.email.localeCompare(b.email));
 }
 
-export async function addToCarteraAllowlist(
+export async function addToAllowlist(
+  panelSlug: string,
   email: string,
   addedBy: string,
 ): Promise<void> {
   if (!isAllowedDomainEmail(email)) {
     throw new Error('El email debe pertenecer al dominio autorizado.');
   }
-  await setDoc(carteraDoc(email), {
+  await setDoc(panelAllowlistDoc(panelSlug, email), {
     addedAt: serverTimestamp(),
     addedBy,
   });
 }
 
-export async function removeFromCarteraAllowlist(email: string): Promise<void> {
-  await deleteDoc(carteraDoc(email));
+export async function removeFromAllowlist(
+  panelSlug: string,
+  email: string,
+): Promise<void> {
+  await deleteDoc(panelAllowlistDoc(panelSlug, email));
 }

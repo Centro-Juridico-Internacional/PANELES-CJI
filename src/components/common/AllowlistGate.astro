@@ -14,9 +14,16 @@ const { panelSlug, panelName } = Astro.props;
 >
   <div
     data-allowlist-status="loading"
-    class="grid place-items-center min-h-[40vh] text-sm text-slate-500"
+    class="grid place-items-center min-h-[40vh] text-sm text-forest-700/60"
   >
-    <p>Verificando permisos del panel…</p>
+    <div class="flex flex-col items-center gap-3">
+      <div
+        class="h-6 w-6 border-2 border-cream-300 border-t-gold-500 rounded-full animate-spin"
+        aria-hidden="true"
+      >
+      </div>
+      <p class="font-serif italic">Verificando permisos del panel…</p>
+    </div>
   </div>
 
   <div data-allowlist-status="content" hidden>
@@ -26,28 +33,61 @@ const { panelSlug, panelName } = Astro.props;
   <div
     data-allowlist-status="denied"
     hidden
-    class="grid mx-auto place-items-center gap-3 px-4 py-16 max-w-md min-h-[40vh] text-center"
+    class="grid mx-auto place-items-center gap-5 px-6 py-20 max-w-md min-h-[50vh] text-center"
   >
-    <h1 class="text-xl font-semibold text-slate-900">Acceso restringido</h1>
-    <p class="text-sm text-slate-600">
-      Tu cuenta no tiene permiso para acceder al panel <strong>{panelName}</strong>.
-      Si necesitas acceso, contacta al administrador.
+    <p
+      class="text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+    >
+      Acceso restringido
+    </p>
+    <h1 class="font-serif text-3xl font-medium text-forest-900">
+      {panelName}
+    </h1>
+    <p class="font-serif italic text-base text-forest-700/85">
+      Tu cuenta no tiene permiso para acceder a este panel. Si necesitas acceso,
+      contacta al administrador.
     </p>
     <a
       href="/"
-      class="px-3 py-1.5 text-sm font-medium text-slate-700 border border-slate-300 rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+      class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium tracking-[0.2em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
     >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="h-3.5 w-3.5"
+      >
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
       Volver al inicio
     </a>
   </div>
 </div>
 
 <script>
-  import { isUserAllowed, onAuthStateChanged } from '@lib/infrastructure/firebase/auth';
-  import { isUserInPanelAllowlist } from '@lib/application/access/check-allowlist';
+  import type { Unsubscribe } from 'firebase/auth';
 
-  const root = document.querySelector<HTMLElement>('[data-allowlist-gate]');
-  if (root) {
+  import { isUserInPanelAllowlist } from '@lib/application/access/check-allowlist';
+  import {
+    isUserAllowed,
+    onAuthStateChanged,
+  } from '@lib/infrastructure/firebase/auth';
+
+  let cleanup: (() => void) | null = null;
+
+  function setupAllowlistGate(): void {
+    cleanup?.();
+    cleanup = null;
+
+    const root = document.querySelector<HTMLElement>('[data-allowlist-gate]');
+    if (!root) return;
+
     const panelSlug = root.dataset.panelSlug ?? '';
 
     const setStatus = (status: 'loading' | 'content' | 'denied') => {
@@ -58,7 +98,7 @@ const { panelSlug, panelName } = Astro.props;
         });
     };
 
-    onAuthStateChanged(async (user) => {
+    const unsub: Unsubscribe = onAuthStateChanged(async (user) => {
       if (!user || !isUserAllowed(user) || !user.email) {
         setStatus('loading');
         return;
@@ -70,5 +110,9 @@ const { panelSlug, panelName } = Astro.props;
         setStatus('denied');
       }
     });
+
+    cleanup = () => unsub();
   }
+
+  document.addEventListener('astro:page-load', setupAllowlistGate);
 </script>

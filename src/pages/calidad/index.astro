@@ -2,9 +2,7 @@
 import HeroPanel from '@components/sections/HeroPanel.astro';
 import ModuleCard from '@components/sections/ModuleCard.astro';
 import PanelWelcome from '@components/sections/PanelWelcome.astro';
-import SlidesEmbed from '@components/sections/SlidesEmbed.astro';
-import TwoColumn from '@components/sections/TwoColumn.astro';
-import { VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID } from '@data/shared-embeds';
+import VideoRecepcionSection from '@components/sections/VideoRecepcionSection.astro';
 import PanelLayout from '@layouts/PanelLayout.astro';
 ---
 
@@ -12,15 +10,11 @@ import PanelLayout from '@layouts/PanelLayout.astro';
   <HeroPanel slug="calidad" />
   <PanelWelcome panelName="Calidad" />
 
-  <TwoColumn>
-    <SlidesEmbed
-      presentationId={VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID}
-      title="Video recepción insignias"
-    />
+  <VideoRecepcionSection>
     <ModuleCard
       title="Módulo Calidad"
       imageAlt="Equipo Calidad CJI"
       cta={{ label: 'INGRESAR MÓDULO', href: '#' }}
     />
-  </TwoColumn>
+  </VideoRecepcionSection>
 </PanelLayout>

@@ -1,0 +1,20 @@
+---
+import SlidesEmbed from '@components/sections/SlidesEmbed.astro';
+import TwoColumn from '@components/sections/TwoColumn.astro';
+import { VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID } from '@data/shared-embeds';
+
+interface Props {
+  presentationId?: string;
+  title?: string;
+}
+
+const {
+  presentationId = VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID,
+  title = 'Video recepción insignias',
+} = Astro.props;
+---
+
+<TwoColumn>
+  <SlidesEmbed presentationId={presentationId} title={title} />
+  <slot />
+</TwoColumn>

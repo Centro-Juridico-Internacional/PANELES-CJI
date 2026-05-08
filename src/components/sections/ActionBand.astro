@@ -11,17 +11,31 @@ interface Props {
 const { actions } = Astro.props;
 ---
 
-<section class="bg-sky-700 text-white">
+<section class="bg-forest-900 text-cream-50">
   <div
-    class="grid mx-auto gap-2 px-4 max-w-6xl py-4 sm:grid-cols-2 sm:gap-4 sm:px-6"
+    class="grid mx-auto gap-3 px-6 max-w-6xl py-5 sm:grid-cols-2 sm:gap-6 sm:py-6"
   >
     {
       actions.map((action) => (
         <a
           href={action.href}
-          class="block px-4 py-2 text-center text-sm font-medium text-white border border-white/60 rounded transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          class="group inline-flex items-center justify-between gap-4 px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 border border-gold-500/40 transition-colors hover:bg-gold-500/10 hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
-          {action.label}
+          <span>{action.label}</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="h-3.5 w-3.5 text-gold-300 transition-transform group-hover:translate-x-1"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
         </a>
       ))
     }

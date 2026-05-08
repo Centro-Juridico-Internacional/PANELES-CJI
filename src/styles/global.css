@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme {
+  /* Tipografía: Fraunces (serif moderno y cálido, no tradicional)
+     pareada con Inter (sans neutra para UI/cuerpo). */
+  --font-serif: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Verde bosque corporativo CJI (extraído del footer oficial). */
+  --color-forest-50: #ecf0ee;
+  --color-forest-100: #c2d0c9;
+  --color-forest-200: #9bb3a7;
+  --color-forest-300: #739683;
+  --color-forest-400: #4f7660;
+  --color-forest-500: #345846;
+  --color-forest-600: #244836;
+  --color-forest-700: #1a3a28;
+  --color-forest-800: #102e1c;
+  --color-forest-900: #0f2a1f;
+  --color-forest-950: #061812;
+
+  /* Dorado champagne (acento premium). */
+  --color-gold-50: #faf6eb;
+  --color-gold-100: #f2e9cc;
+  --color-gold-200: #e8d8a8;
+  --color-gold-300: #dec892;
+  --color-gold-400: #cdb178;
+  --color-gold-500: #c0a062;
+  --color-gold-600: #ad8e54;
+  --color-gold-700: #9b7e48;
+  --color-gold-800: #7e6638;
+  --color-gold-900: #6b5530;
+  --color-gold-950: #3a2d18;
+
+  /* Neutros cálidos (reemplazan slate-* en superficies y bordes). */
+  --color-cream-50: #faf8f3;
+  --color-cream-100: #f5f1ea;
+  --color-cream-200: #e5dfd3;
+  --color-cream-300: #d4cdbc;
+  --color-cream-400: #b3a98f;
+  --color-cream-500: #8c826a;
+
+  /* Tinta (texto principal): casi negro pero con calidez. */
+  --color-ink: #1a1a1a;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  font-feature-settings: "ss01", "cv01", "cv11";
+}
+
+/* Mejor renderizado de la pareja serif/sans */
+.font-serif {
+  font-feature-settings: "lnum";
+  letter-spacing: -0.005em;
+}

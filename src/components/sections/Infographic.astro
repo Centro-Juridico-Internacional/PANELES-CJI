@@ -1,4 +1,6 @@
 ---
+import MediaImage from '@components/common/MediaImage.astro';
+
 interface Props {
   src?: string;
   alt: string;
@@ -7,35 +9,15 @@ interface Props {
 }
 
 const { src, alt, caption, aspect = '16/9' } = Astro.props;
-
-const aspectClasses: Record<NonNullable<Props['aspect']>, string> = {
-  '16/9': 'aspect-[16/9]',
-  '4/3': 'aspect-[4/3]',
-  '1/1': 'aspect-square',
-  auto: '',
-};
 ---
 
-<figure class="flex flex-col gap-2">
-  <div
-    class:list={[
-      'overflow-hidden bg-slate-100 rounded-lg',
-      aspectClasses[aspect],
-    ]}
-  >
-    {
-      src ? (
-        <img src={src} alt={alt} class="w-full h-full object-contain" />
-      ) : (
-        <div class="grid place-items-center px-6 h-full text-center text-sm text-slate-500">
-          {alt}
-        </div>
-      )
-    }
-  </div>
+<figure class="flex flex-col gap-3">
+  <MediaImage src={src} alt={alt} aspect={aspect} fit="contain" rounded="none" />
   {
     caption && (
-      <figcaption class="text-center text-sm text-slate-500">
+      <figcaption
+        class="text-center font-serif italic text-base text-forest-700/80"
+      >
         {caption}
       </figcaption>
     )

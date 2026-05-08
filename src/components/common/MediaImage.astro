@@ -1,0 +1,68 @@
+---
+type Aspect = '4/3' | '16/9' | '1/1' | 'auto';
+type Fit = 'cover' | 'contain';
+type Rounded = 'none' | 'sm' | 'md' | 'lg' | 'xl';
+
+interface Props {
+  src?: string;
+  alt: string;
+  aspect?: Aspect;
+  fit?: Fit;
+  rounded?: Rounded;
+  class?: string;
+  innerClass?: string;
+}
+
+const {
+  src,
+  alt,
+  aspect = '4/3',
+  fit = 'cover',
+  rounded = 'none',
+  class: className,
+  innerClass,
+} = Astro.props;
+
+const aspectClasses: Record<Aspect, string> = {
+  '4/3': 'aspect-[4/3]',
+  '16/9': 'aspect-[16/9]',
+  '1/1': 'aspect-square',
+  auto: '',
+};
+
+const roundedClasses: Record<Rounded, string> = {
+  none: '',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+};
+
+const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+---
+
+<div
+  class:list={[
+    'overflow-hidden bg-cream-100 border border-cream-200',
+    aspectClasses[aspect],
+    roundedClasses[rounded],
+    className,
+  ]}
+>
+  {
+    src ? (
+      <img
+        src={src}
+        alt={alt}
+        class:list={['w-full h-full', fitClass, innerClass]}
+        loading="lazy"
+      />
+    ) : (
+      <div class="grid place-items-center px-6 h-full text-center">
+        <span class="font-serif italic text-sm text-forest-700/50">
+          {alt || 'Imagen'}
+        </span>
+      </div>
+    )
+  }
+</div>

@@ -1,8 +1,13 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro';
-import AuthGate from '@components/common/AuthGate.astro';
 import AdminGate from '@components/common/AdminGate.astro';
-import CarteraAllowlistManager from '@components/sections/CarteraAllowlistManager.astro';
+import AuthGate from '@components/common/AuthGate.astro';
+import AllowlistManager from '@components/sections/AllowlistManager.astro';
+import { DEPARTMENTS } from '@data/departments';
+import MainLayout from '@layouts/MainLayout.astro';
+
+const restrictedPanels = DEPARTMENTS.filter(
+  (department) => department.access === 'allowlist',
+);
 ---
 
 <MainLayout
@@ -11,24 +16,36 @@ import CarteraAllowlistManager from '@components/sections/CarteraAllowlistManage
 >
   <AuthGate>
     <AdminGate>
-      <section class="mx-auto px-4 py-12 max-w-4xl sm:px-6 sm:py-16">
-        <header class="mb-8">
-          <span
-            class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium text-slate-800 bg-slate-200 rounded-full"
+      <section class="mx-auto py-16 px-6 max-w-4xl sm:py-20">
+        <header class="mb-10">
+          <p
+            class="text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
           >
-            Admin
-          </span>
+            Administración
+          </p>
           <h1
-            class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+            class="font-serif text-4xl font-medium leading-tight text-forest-900 mt-3 sm:text-5xl"
           >
             Panel de administración
           </h1>
-          <p class="mt-1 text-sm text-slate-600">
+          <p class="text-base text-forest-700/80 mt-3">
             Gestión de allowlists y configuración de paneles restringidos.
           </p>
+          <div class="mt-5">
+            <span class="block h-px w-12 bg-gold-500"></span>
+          </div>
         </header>
 
-        <CarteraAllowlistManager />
+        <div class="flex flex-col gap-6">
+          {
+            restrictedPanels.map((panel) => (
+              <AllowlistManager
+                panelSlug={panel.slug}
+                panelName={panel.name}
+              />
+            ))
+          }
+        </div>
       </section>
     </AdminGate>
   </AuthGate>

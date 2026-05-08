@@ -1,6 +1,6 @@
 ---
 import CjiLogo from '@components/common/CjiLogo.astro';
-import { ACCENT_CLASSES, getDepartmentBySlug } from '@data/departments';
+import { getDepartmentBySlug } from '@data/departments';
 
 interface Props {
   slug: string;
@@ -8,63 +8,143 @@ interface Props {
   portafolioHref?: string;
 }
 
-const { slug, staffPhoto, portafolioHref = '#' } = Astro.props;
+const {
+  slug,
+  staffPhoto,
+  portafolioHref = 'https://centrojuridicointernacional.co/portafolio/',
+} = Astro.props;
 
 const department = getDepartmentBySlug(slug);
 if (!department) {
   throw new Error(`Departamento no encontrado: ${slug}`);
 }
 
-const accent = ACCENT_CLASSES[department.accent];
+const photo = staffPhoto ?? department.staffPhoto;
+const orientation = department.staffPhotoOrientation ?? 'landscape';
+const isPortrait = orientation === 'portrait';
 const titleUpper = department.name.toUpperCase();
+const photoAlt = `Equipo ${department.name} · Centro Jurídico Internacional`;
 ---
 
 <section
-  class:list={[
-    'relative overflow-hidden text-white bg-gradient-to-br',
-    accent.gradient,
-  ]}
+  class="relative overflow-hidden text-cream-50 bg-linear-to-br from-forest-900 via-forest-800 to-forest-950"
 >
-  <div class="absolute top-0 left-0 z-10 px-6 py-3">
-    <h1
-      class="text-sm font-bold tracking-[0.18em] uppercase text-white/95 sm:text-base"
+  <div class="flex items-center px-6 py-3 max-w-6xl mx-auto sm:px-8">
+    <span
+      class="text-[11px] font-semibold tracking-[0.32em] uppercase text-gold-400"
     >
       {titleUpper}
-    </h1>
+    </span>
   </div>
 
-  <div
-    class="grid mx-auto pt-14 pb-8 px-4 max-w-6xl gap-8 sm:px-6 sm:pt-16 sm:pb-10 md:grid-cols-2 md:items-center md:gap-10"
-  >
-    <div class="grid place-items-center">
-      <CjiLogo size="xl" />
-    </div>
-
+  <div class="px-6 max-w-6xl mx-auto sm:px-8">
     <div
-      class="aspect-[4/3] overflow-hidden bg-white/10 border border-white/30 rounded-lg backdrop-blur-sm"
+      class="h-px bg-linear-to-r from-gold-500/50 via-gold-500/20 to-transparent"
     >
-      {
-        staffPhoto ? (
-          <img
-            src={staffPhoto}
-            alt="Equipo Centro Jurídico Internacional"
-            class="w-full h-full object-cover"
-          />
-        ) : (
-          <div class="grid place-items-center h-full text-sm text-white/70">
-            Foto del equipo
-          </div>
-        )
-      }
     </div>
   </div>
 
-  <div class="mx-auto pb-6 px-4 max-w-6xl sm:px-6 sm:pb-8">
+  {
+    isPortrait ? (
+      <div class="grid mx-auto pt-12 pb-10 px-6 max-w-6xl gap-8 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 md:items-center md:gap-12">
+        <div class="flex flex-col items-center gap-6 md:items-start">
+          <div class="grid place-items-center p-2 bg-cream-50 shadow-2xl ring-2 ring-gold-500/30">
+            <CjiLogo size="xl" />
+          </div>
+          <div class="flex flex-col gap-4 text-center md:text-left">
+            <p class="text-xs font-medium tracking-[0.18em] uppercase text-gold-300/90">
+              Centro Jurídico Internacional
+            </p>
+            <h1 class="font-serif text-4xl font-medium leading-[1.05] sm:text-5xl md:text-6xl">
+              {department.name}
+            </h1>
+            <p class="font-serif italic text-lg text-gold-200/90 sm:text-xl">
+              Excelencia jurídica sin fronteras.
+            </p>
+          </div>
+        </div>
+
+        <div class="aspect-9/16 w-full max-w-60 mx-auto overflow-hidden bg-forest-950/40 border border-gold-500/30 shadow-2xl md:max-w-80 md:mx-0 md:ml-auto">
+          {photo ? (
+            <img
+              src={photo}
+              alt={photoAlt}
+              class="w-full h-full object-cover"
+            />
+          ) : (
+            <div class="grid place-items-center h-full text-sm text-cream-50/40">
+              <span class="font-serif italic">
+                Foto del equipo de {department.name}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    ) : (
+      <Fragment>
+        <div class="grid mx-auto pt-12 pb-10 px-6 max-w-6xl gap-8 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
+          <div class="grid place-items-center md:place-items-start">
+            <div class="grid place-items-center p-2 bg-cream-50 shadow-2xl ring-2 ring-gold-500/30">
+              <CjiLogo size="xl" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 text-center md:text-left">
+            <p class="text-xs font-medium tracking-[0.18em] uppercase text-gold-300/90">
+              Centro Jurídico Internacional
+            </p>
+            <h1 class="font-serif text-4xl font-medium leading-[1.05] sm:text-5xl md:text-6xl">
+              {department.name}
+            </h1>
+            <p class="font-serif italic text-lg text-gold-200/90 sm:text-xl">
+              Excelencia jurídica sin fronteras.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-10 max-w-6xl mx-auto sm:px-8 sm:pb-12">
+          <div class="aspect-21/9 overflow-hidden bg-forest-950/40 border border-gold-500/30 shadow-2xl">
+            {photo ? (
+              <img
+                src={photo}
+                alt={photoAlt}
+                class="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div class="grid place-items-center h-full text-sm text-cream-50/40">
+                <span class="font-serif italic">
+                  Foto del equipo de {department.name}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </Fragment>
+    )
+  }
+
+  <div class="px-6 pb-10 max-w-6xl mx-auto sm:px-8 sm:pb-14">
     <a
       href={portafolioHref}
-      class="block w-full px-4 py-3 text-center text-sm font-medium text-white border border-white/40 rounded-md transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group flex items-center justify-between gap-4 px-6 py-4 text-sm font-medium tracking-[0.16em] uppercase text-forest-900 bg-gold-500 transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-900"
     >
-      Portafolio
+      <span>Ver portafolio</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="h-4 w-4 transition-transform group-hover:translate-x-1"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
     </a>
   </div>
 </section>

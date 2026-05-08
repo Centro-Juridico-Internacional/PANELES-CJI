@@ -13,32 +13,41 @@ interface Props {
 const { cards } = Astro.props;
 ---
 
-<section class="mx-auto py-10 px-4 max-w-6xl sm:px-6 sm:py-12">
-  <ul class="grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
+<section class="mx-auto py-12 px-6 max-w-6xl sm:py-16">
+  <p
+    class="text-center mb-8 text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+  >
+    Sistemas y herramientas
+  </p>
+  <ul class="grid gap-8 sm:grid-cols-3 lg:grid-cols-5">
     {
       cards.map((card) => (
-        <li class="flex flex-col items-center gap-2 text-center">
-          <div class="aspect-square overflow-hidden w-full max-w-[140px] bg-slate-100 rounded-lg">
+        <li class="flex flex-col items-center gap-3 text-center">
+          <div class="aspect-square w-full max-w-35 overflow-hidden bg-cream-100 border border-cream-200">
             {card.imageSrc ? (
               <img
                 src={card.imageSrc}
                 alt={card.imageAlt}
-                class="w-full h-full object-contain p-2"
+                class="w-full h-full object-contain p-3"
               />
             ) : (
-              <div class="grid place-items-center p-2 h-full text-center text-xs text-slate-500">
-                {card.imageAlt}
+              <div class="grid place-items-center p-3 h-full text-center">
+                <span class="font-serif italic text-xs text-forest-700/50">
+                  {card.imageAlt}
+                </span>
               </div>
             )}
           </div>
           <a
             href={card.cta.href}
-            class="text-sm font-medium text-sky-700 underline decoration-sky-700 underline-offset-2 hover:text-sky-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded"
+            class="group inline-flex items-center gap-1 text-xs font-medium tracking-[0.18em] uppercase text-forest-800 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
           >
-            {card.cta.label}
+            <span class="border-b border-gold-500/60 pb-0.5 group-hover:border-gold-500">
+              {card.cta.label}
+            </span>
           </a>
           {card.caption && (
-            <span class="text-xs font-medium text-slate-700">
+            <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-forest-700/70">
               {card.caption}
             </span>
           )}

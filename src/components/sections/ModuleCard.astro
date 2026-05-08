@@ -1,4 +1,6 @@
 ---
+import MediaImage from '@components/common/MediaImage.astro';
+
 interface Props {
   title: string;
   imageSrc?: string;
@@ -9,28 +11,18 @@ interface Props {
 const { title, imageSrc, imageAlt = '', cta } = Astro.props;
 ---
 
-<div class="flex flex-col gap-3">
-  <div class="aspect-[4/3] overflow-hidden bg-slate-100 rounded-lg">
-    {
-      imageSrc ? (
-        <img
-          src={imageSrc}
-          alt={imageAlt}
-          class="w-full h-full object-cover"
-        />
-      ) : (
-        <div class="grid place-items-center px-4 h-full text-center text-sm text-slate-400">
-          {imageAlt || '[imagen]'}
-        </div>
-      )
-    }
-  </div>
-  <h3 class="text-center text-lg font-semibold text-slate-800">{title}</h3>
+<div class="flex flex-col gap-4">
+  <MediaImage src={imageSrc} alt={imageAlt} aspect="4/3" rounded="none" />
+  <h3
+    class="text-center font-serif text-2xl font-medium text-forest-900"
+  >
+    {title}
+  </h3>
   {
     cta && (
       <a
         href={cta.href}
-        class="block px-4 py-2.5 text-center text-sm font-medium text-white bg-sky-700 rounded transition-colors hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        class="inline-flex items-center justify-center px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
       >
         {cta.label}
       </a>

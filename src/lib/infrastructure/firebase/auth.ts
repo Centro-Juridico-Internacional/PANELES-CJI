@@ -1,6 +1,6 @@
 import {
   GoogleAuthProvider,
-  browserSessionPersistence,
+  browserLocalPersistence,
   getAuth,
   onAuthStateChanged as fbOnAuthStateChanged,
   setPersistence,
@@ -31,7 +31,9 @@ export function isUserAllowed(user: User | null): boolean {
 
 export async function signInWithGoogle(): Promise<User> {
   const auth = getAuthInstance();
-  await setPersistence(auth, browserSessionPersistence);
+  // browserLocalPersistence: persiste indefinidamente en IndexedDB del navegador.
+  // El refresh token de Google dura ~6 meses, autorefrescable. Sesion >> 14 dias.
+  await setPersistence(auth, browserLocalPersistence);
 
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({

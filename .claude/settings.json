@@ -26,7 +26,9 @@
       "PowerShell(git check-ignore -v .claude/settings.local.json; Write-Output \"---contents .claude---\"; Get-ChildItem -Path .\\\\.claude -Force | ForEach-Object { Write-Output $_.Name })",
       "WebFetch(domain:sites.google.com)",
       "PowerShell(npx firebase deploy --only firestore:rules,hosting --project panales-cji 2>&1)",
-      "PowerShell(npx firebase deploy --only hosting --project panales-cji 2>&1)"
+      "PowerShell(npx firebase deploy --only hosting --project panales-cji 2>&1)",
+      "WebFetch(domain:centrojuridicointernacional.co)",
+      "WebFetch(domain:pagina-principal-cji.vercel.app)"
     ],
     "additionalDirectories": [
       "C:\\Users\\USUARIO PC\\Desktop\\PANELES-CJI\\.claude"
