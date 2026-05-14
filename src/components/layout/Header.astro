@@ -21,17 +21,17 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
   transition:persist="site-header"
   class="sticky top-0 z-30 border-b border-cream-200/80 bg-cream-50/95 backdrop-blur-sm"
 >
-  <div class="mx-auto px-4 max-w-352 sm:px-6">
-    <div class="flex items-center justify-between gap-4 h-16">
+  <div class="mx-auto max-w-352 px-4 sm:px-6">
+    <div class="flex h-16 items-center justify-between gap-4">
       <a
         href="/"
-        class="flex items-center gap-3 shrink-0 text-forest-900 transition-opacity hover:opacity-80"
+        class="flex shrink-0 items-center gap-3 text-forest-900 transition-opacity hover:opacity-80"
       >
         <CjiLogo size="sm" />
         <span class="flex flex-col leading-tight">
           <span class="font-serif text-base font-semibold">PANELES</span>
           <span
-            class="text-[9px] font-medium tracking-[0.28em] uppercase text-gold-700"
+            class="text-[9px] font-medium tracking-[0.28em] text-gold-700 uppercase"
           >
             Centro Jurídico
           </span>
@@ -51,12 +51,12 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
                     <a
                       href={item.href}
                       data-nav-link={item.href}
-                      class="group relative block px-3 py-2 transition-colors text-forest-700/80 hover:text-forest-900"
+                      class="group relative block px-3 py-2 text-forest-700/80 transition-colors hover:text-forest-900"
                     >
                       {item.label}
                       <span
                         data-nav-underline
-                        class="absolute bottom-1 left-3 right-3 h-px transition-opacity bg-gold-500 opacity-0 group-hover:opacity-60"
+                        class="absolute right-3 bottom-1 left-3 h-px bg-gold-500 opacity-0 transition-opacity group-hover:opacity-60"
                       />
                     </a>
                   </li>
@@ -65,12 +65,12 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
                   <a
                     href="/admin"
                     data-nav-link="/admin"
-                    class="group relative block px-3 py-2 transition-colors text-forest-700/80 hover:text-forest-900"
+                    class="group relative block px-3 py-2 text-forest-700/80 transition-colors hover:text-forest-900"
                   >
                     Admin
                     <span
                       data-nav-underline
-                      class="absolute bottom-1 left-3 right-3 h-px transition-opacity bg-gold-500 opacity-0 group-hover:opacity-60"
+                      class="absolute right-3 bottom-1 left-3 h-px bg-gold-500 opacity-0 transition-opacity group-hover:opacity-60"
                     />
                   </a>
                 </li>
@@ -83,18 +83,18 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
               class="hidden items-center gap-3 xl:flex"
             >
               <div class="flex items-center gap-2">
-                <span class="grid place-items-center h-7 w-7 text-[11px] font-semibold text-forest-900 bg-gold-500 rounded-full">
+                <span class="grid h-7 w-7 place-items-center rounded-full bg-gold-500 text-[11px] font-semibold text-forest-900">
                   <span data-desktop-initial />
                 </span>
                 <span
                   data-desktop-username
-                  class="text-sm font-medium text-forest-900 max-w-[16ch] truncate"
+                  class="max-w-[16ch] truncate text-sm font-medium text-forest-900"
                 />
               </div>
               <button
                 type="button"
                 data-desktop-signout
-                class="px-3 py-1.5 text-xs font-medium tracking-wide text-forest-800 border border-forest-800/30 transition-colors hover:bg-forest-900 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                class="border border-forest-800/30 px-3 py-1.5 text-xs font-medium tracking-wide text-forest-800 transition-colors hover:bg-forest-900 hover:text-cream-50 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
               >
                 Salir
               </button>
@@ -106,7 +106,7 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
               aria-expanded="false"
               aria-controls="mobile-menu"
               aria-label="Abrir menú"
-              class="grid place-items-center h-9 w-9 text-forest-800 rounded-sm transition-colors hover:bg-cream-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 xl:hidden"
+              class="grid h-9 w-9 place-items-center rounded-sm text-forest-800 transition-colors hover:bg-cream-200 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none xl:hidden"
             >
               <svg
                 data-menu-icon-open
@@ -159,7 +159,7 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
                     href={item.href}
                     data-nav-link={item.href}
                     data-nav-mobile
-                    class="flex items-center px-3 py-2.5 transition-colors text-forest-700/80 border-l-2 border-transparent hover:bg-cream-100 hover:text-forest-900"
+                    class="flex items-center border-l-2 border-transparent px-3 py-2.5 text-forest-700/80 transition-colors hover:bg-cream-100 hover:text-forest-900"
                   >
                     {item.label}
                   </a>
@@ -170,7 +170,7 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
                   href="/admin"
                   data-nav-link="/admin"
                   data-nav-mobile
-                  class="flex items-center px-3 py-2.5 transition-colors text-forest-700/80 border-l-2 border-transparent hover:bg-cream-100 hover:text-forest-900"
+                  class="flex items-center border-l-2 border-transparent px-3 py-2.5 text-forest-700/80 transition-colors hover:bg-cream-100 hover:text-forest-900"
                 >
                   Admin
                 </a>
@@ -180,21 +180,21 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
           <div
             data-mobile-auth
             hidden
-            class="flex items-center justify-between gap-3 mt-4 pt-4 border-t border-cream-200"
+            class="mt-4 flex items-center justify-between gap-3 border-t border-cream-200 pt-4"
           >
-            <div class="flex items-center gap-2 min-w-0 px-3">
-              <span class="grid place-items-center h-8 w-8 text-xs font-semibold text-forest-900 bg-gold-500 rounded-full shrink-0">
+            <div class="flex min-w-0 items-center gap-2 px-3">
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold-500 text-xs font-semibold text-forest-900">
                 <span data-mobile-initial />
               </span>
               <span
                 data-mobile-username
-                class="text-sm font-medium text-forest-900 truncate"
+                class="truncate text-sm font-medium text-forest-900"
               />
             </div>
             <button
               type="button"
               data-mobile-signout
-              class="px-3 py-1.5 text-xs font-medium tracking-wide text-forest-800 border border-forest-800/30 transition-colors hover:bg-forest-900 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 shrink-0"
+              class="shrink-0 border border-forest-800/30 px-3 py-1.5 text-xs font-medium tracking-wide text-forest-800 transition-colors hover:bg-forest-900 hover:text-cream-50 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
             >
               Salir
             </button>
@@ -273,9 +273,8 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
 
   // Mobile menu toggle (persistente)
   function setMenuOpen(open: boolean): void {
-    const menuToggle = document.querySelector<HTMLButtonElement>(
-      '[data-menu-toggle]',
-    );
+    const menuToggle =
+      document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
     const iconOpen = document.querySelector<HTMLElement>(
       '[data-menu-icon-open]',
@@ -292,9 +291,8 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
   }
 
   function bindMenuToggle(): void {
-    const menuToggle = document.querySelector<HTMLButtonElement>(
-      '[data-menu-toggle]',
-    );
+    const menuToggle =
+      document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
     if (!menuToggle || !menu) return;
     menuToggle.addEventListener('click', () => setMenuOpen(!!menu.hidden));
@@ -317,9 +315,8 @@ const navItems: NavItem[] = DEPARTMENTS.map((department) => ({
     const desktopAdminLink = document.querySelector<HTMLElement>(
       '[data-desktop-admin-link]',
     );
-    const mobileAuth = document.querySelector<HTMLElement>(
-      '[data-mobile-auth]',
-    );
+    const mobileAuth =
+      document.querySelector<HTMLElement>('[data-mobile-auth]');
     const mobileUsername = document.querySelector<HTMLElement>(
       '[data-mobile-username]',
     );

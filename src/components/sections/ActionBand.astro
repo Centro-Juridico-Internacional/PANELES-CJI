@@ -1,43 +1,73 @@
 ---
-interface Action {
-  label: string;
-  href: string;
-}
+import type { Cta } from '@/types/cta';
+import { externalAttrs } from '@utils/external-attrs';
 
 interface Props {
-  actions: readonly Action[];
+  actions: readonly Cta[];
+  /**
+   * Texto informativo (no clickable) que se renderiza en la primera celda
+   * del band. Útil para notas, restricciones o disclaimers que acompañan a
+   * los CTA pero que no son acciones en sí mismas.
+   */
+  note?: string;
 }
 
-const { actions } = Astro.props;
+const { actions, note } = Astro.props;
 ---
 
 <section class="bg-forest-900 text-cream-50">
   <div
-    class="grid mx-auto gap-3 px-6 max-w-6xl py-5 sm:grid-cols-2 sm:gap-6 sm:py-6"
+    class="mx-auto grid max-w-6xl gap-3 px-6 py-5 sm:grid-cols-2 sm:gap-6 sm:py-6"
   >
     {
-      actions.map((action) => (
-        <a
-          href={action.href}
-          class="group inline-flex items-center justify-between gap-4 px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 border border-gold-500/40 transition-colors hover:bg-gold-500/10 hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-        >
-          <span>{action.label}</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="h-3.5 w-3.5 text-gold-300 transition-transform group-hover:translate-x-1"
+      note && (
+        <p class="self-center text-sm leading-relaxed text-cream-100/90">
+          {note}
+        </p>
+      )
+    }
+    {
+      actions.map((action) =>
+        action.variant === 'link' ? (
+          <a
+            href={action.href}
+            {...externalAttrs(action.external)}
+            class="group inline-flex w-fit items-center gap-1.5 px-2 text-sm font-medium tracking-wide text-gold-200 hover:text-gold-100 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:outline-none"
           >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-      ))
+            <span class="border-b border-gold-300/60 pb-0.5 group-hover:border-gold-300">
+              {action.label}
+            </span>
+            <span
+              aria-hidden="true"
+              class="text-gold-300 transition-transform group-hover:translate-x-0.5"
+            >
+              &rarr;
+            </span>
+          </a>
+        ) : (
+          <a
+            href={action.href}
+            {...externalAttrs(action.external)}
+            class="group inline-flex items-center justify-between gap-4 border border-gold-500/40 px-5 py-3 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors hover:border-gold-500 hover:bg-gold-500/10 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:outline-none"
+          >
+            <span>{action.label}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="h-3.5 w-3.5 text-gold-300 transition-transform group-hover:translate-x-1"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        ),
+      )
     }
   </div>
 </section>

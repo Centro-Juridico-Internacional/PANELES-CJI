@@ -1,0 +1,64 @@
+---
+/**
+ * Bloque "Import de calificadas" — header + nota de colores + sheet embed +
+ * botón "Extractos detallados". Usado en múltiples subpáginas del proyecto
+ * (juridica/modulo-juridica, juridica/modulo-lideres-juridica,
+ * coordinacion-operativa/procesamiento, …).
+ *
+ * Props:
+ * - showNote        → muestra/oculta la nota de colores Rojo/Naranja.
+ * - showExtractosCta → muestra/oculta el botón "Extractos detallados" al final.
+ */
+import Button from '@components/ui/Button.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import { LINKS } from '@data/external-links';
+
+interface Props {
+  showNote?: boolean;
+  showExtractosCta?: boolean;
+}
+
+const { showNote = true, showExtractosCta = true } = Astro.props;
+---
+
+<SectionHeader tone="ink" title="Import de calificadas" />
+
+{
+  showNote && (
+    <section class="mx-auto max-w-6xl px-6 py-6">
+      <p class="text-sm leading-relaxed text-forest-800/85">
+        <span class="font-semibold">Nota:</span> Las órdenes marcadas de
+        <span class="font-semibold text-red-700">
+          Rojo corresponden a Órdenes Repetidas
+        </span>
+        , y las órdenes
+        <span class="font-semibold text-orange-700">Marcadas de Naranja</span>
+        corresponden a la orden
+        <span class="font-semibold text-orange-700">Original</span>o primera
+        orden en estado Repetida.
+      </p>
+    </section>
+  )
+}
+
+<SheetsEmbed
+  src={LINKS.sheets.importCalificadas.embed}
+  title="Import de calificadas"
+  height={520}
+/>
+
+{
+  showExtractosCta && (
+    <section class="mx-auto max-w-6xl px-6 py-6">
+      <Button
+        href={LINKS.sheets.importCalificadas.extractos}
+        size="lg"
+        block
+        external
+      >
+        Extractos Detallados
+      </Button>
+    </section>
+  )
+}

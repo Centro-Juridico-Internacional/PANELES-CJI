@@ -1,3 +1,5 @@
+import { LINKS } from '@data/external-links';
+
 export interface QuickLink {
   label: string;
   href: string;
@@ -7,11 +9,11 @@ export interface QuickLink {
 export const QUICK_LINKS: readonly QuickLink[] = [
   {
     label: 'Portafolio',
-    href: 'https://centrojuridicointernacional.co/portafolio/',
+    href: LINKS.cji.portafolio,
   },
   {
     label: 'Página Comercial',
-    href: 'https://centrojuridicointernacional.co/portafolio/',
+    href: LINKS.cji.portafolio,
   },
   {
     label: 'Página Seminarios',

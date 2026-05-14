@@ -1,7 +1,9 @@
 ---
 import SlidesEmbed from '@components/sections/SlidesEmbed.astro';
 import TwoColumn from '@components/sections/TwoColumn.astro';
-import { VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID } from '@data/shared-embeds';
+
+/** ID de la presentación "Video recepción insignias" en Google Slides. */
+const DEFAULT_PRESENTATION_ID = '1bNoLibbDHDvrtLGUp2KXUF4EJ9VoMsLIn4BAMShOrXI';
 
 interface Props {
   presentationId?: string;
@@ -9,7 +11,7 @@ interface Props {
 }
 
 const {
-  presentationId = VIDEO_RECEPCION_INSIGNIAS_SLIDE_ID,
+  presentationId = DEFAULT_PRESENTATION_ID,
   title = 'Video recepción insignias',
 } = Astro.props;
 ---

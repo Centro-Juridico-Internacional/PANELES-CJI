@@ -1,6 +1,6 @@
 import type { DepartmentAccent } from '@/types/department';
 
-export interface AccentClasses {
+interface AccentClasses {
   badge: string;
   ring: string;
   text: string;

@@ -9,7 +9,7 @@ import { juridica } from './juridica';
 import { recuperacion } from './recuperacion';
 import { rrhh } from './rrhh';
 
-export { ACCENT_CLASSES, type AccentClasses } from './accents';
+export { ACCENT_CLASSES } from './accents';
 
 export const DEPARTMENTS: readonly Department[] = [
   recuperacion,

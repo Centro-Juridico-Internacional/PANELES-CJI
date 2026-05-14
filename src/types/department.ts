@@ -18,6 +18,12 @@ export interface Submodule {
   slug: string;
   name: string;
   description?: string;
+  /**
+   * Imagen miniatura que se muestra en la tarjeta del SubmoduleGrid.
+   * Ruta absoluta servida desde `public/` (p.ej. `/assets/images/juridica/home-card-juridica.webp`).
+   * Si se omite, la tarjeta cae al placeholder italic con el nombre.
+   */
+  image?: string;
 }
 
 export interface Department {
@@ -30,7 +36,7 @@ export interface Department {
   submodules?: Submodule[];
   /**
    * Foto del equipo mostrada en el hero del panel.
-   * Subir el archivo a `public/staff/{slug}.jpg` (o ruta absoluta).
+   * Subir el archivo a `public/staff/{slug}.webp` (o ruta absoluta).
    * Si no se define, el hero muestra placeholder.
    */
   staffPhoto?: string;

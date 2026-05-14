@@ -1,10 +1,8 @@
 ---
 import CjiLogo from '@components/common/CjiLogo.astro';
 import HeroPanel from '@components/sections/HeroPanel.astro';
-import Infographic from '@components/sections/Infographic.astro';
 import PanelWelcome from '@components/sections/PanelWelcome.astro';
 import SubmoduleGrid from '@components/sections/SubmoduleGrid.astro';
-import TwoColumn from '@components/sections/TwoColumn.astro';
 import VideoRecepcionSection from '@components/sections/VideoRecepcionSection.astro';
 import { getDepartmentBySlug } from '@data/departments';
 import PanelLayout from '@layouts/PanelLayout.astro';
@@ -15,25 +13,12 @@ const submodules = department?.submodules ?? [];
 
 <PanelLayout slug="juridica">
   <HeroPanel slug="juridica" />
-
-  <TwoColumn>
-    <Infographic
-      alt="+1200 clientes a nivel nacional · Mapa de Colombia"
-      caption="Más de 1200 clientes a nivel nacional"
-      aspect="16/9"
-    />
-    <div class="grid place-items-center">
-      <CjiLogo size="xl" />
-    </div>
-  </TwoColumn>
-
+  <PanelWelcome panelName="Jurídica" />
   <VideoRecepcionSection>
     <div class="grid place-items-center">
       <CjiLogo size="xl" />
     </div>
   </VideoRecepcionSection>
-
-  <PanelWelcome panelName="Jurídica" />
 
   <SubmoduleGrid panelSlug="juridica" submodules={submodules} />
 </PanelLayout>

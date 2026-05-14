@@ -1,0 +1,283 @@
+---
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
+import ActionBand from '@components/sections/ActionBand.astro';
+import CalificadasImportSection from '@components/sections/CalificadasImportSection.astro';
+import DriveAccessSection from '@components/sections/DriveAccessSection.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import NumberedActionList from '@components/sections/NumberedActionList.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import VisoresGrid from '@components/sections/VisoresGrid.astro';
+import { LINKS } from '@data/external-links';
+import { pickVisores } from '@data/visores-tours';
+import PanelLayout from '@layouts/PanelLayout.astro';
+
+const visores = pickVisores([
+  'ordenesGeneral',
+  'asignacionTelGeneral',
+  'tourSemanal',
+  'tourGabriela',
+]);
+---
+
+<PanelLayout
+  slug="coordinacion-operativa"
+  title="Procesamiento · Coordinación Operativa · PANELES-CJI"
+  description="Procedimientos operativos del panel Coordinación Operativa."
+>
+  <HeroPanel slug="coordinacion-operativa" />
+  <PanelWelcome panelName="Procesamiento" />
+
+  <!-- ============== HERRAMIENTAS ============== -->
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-8 md:grid-cols-2 md:items-start md:gap-12">
+      <!-- Columna izquierda: imagen + asignación de turno apilados -->
+      <div class="flex flex-col gap-6">
+        <MediaImage
+          src="/assets/images/coordinacion-operativa/hero-ejecutivos.webp"
+          alt="Coordinación Operativa · Procesamiento"
+          aspect="4/3"
+        />
+        <div>
+          <h3
+            class="mb-3 font-serif text-xl font-medium text-forest-900 sm:text-2xl"
+          >
+            Asignación turno calidad día
+          </h3>
+          <div class="aspect-4/3">
+            <SheetsEmbed
+              src={LINKS.sheets.asignacionTurnoCalidadDia.embed}
+              title="Asignación turno calidad día"
+              inline
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: HERRAMIENTAS -->
+      <div class="flex flex-col gap-5">
+        <h2
+          class="font-serif text-3xl leading-tight font-medium text-forest-900 sm:text-4xl"
+        >
+          Herramientas
+        </h2>
+        <p class="text-sm leading-relaxed text-forest-800/80">
+          Para iniciar el día realice los pasos del 1 al 4; posteriormente
+          utilice la herramienta que necesite.
+        </p>
+
+        <NumberedActionList
+          actions={[
+            {
+              label: 'Activación y Desactivación diaria funcionarios',
+              href: LINKS.sheets.activacionFuncionarios,
+              external: true,
+              helper: 'Inactive funcionarios ausentes en el día',
+            },
+            {
+              label: 'Funcionario en términos',
+              href: LINKS.forms.funcionarioEnTerminos,
+              external: true,
+              helper:
+                'Inicie el día asignando termino a Coordinación Operativa',
+            },
+            {
+              label: 'Solicitud Orden telefónica',
+              href: LINKS.forms.osTelefonicas,
+              external: true,
+              helper:
+                'Inicie el día asignando Orden de Servicio telefónica a la coordinación operativa',
+            },
+            {
+              label: 'Solicitud OS GENERAL',
+              href: LINKS.forms.osGeneral,
+              external: true,
+              helper:
+                'Inicie el día asignando una solicitud de orden de servicio general luego de cumplir con los pasos anteriores',
+            },
+          ]}
+        />
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <Button href={LINKS.sheets.telefonicas.consulteTelefonica} external>
+            Control Creación Telefónicas
+          </Button>
+          {
+            /* TODO: URL real del Tour Órdenes Telefónicas (actualmente apunta al mismo destino que el botón izquierdo — placeholder). */
+          }
+          <Button href={LINKS.sheets.telefonicas.consulteTelefonica} external>
+            Tour Ordenes Telefónicas
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ACCESO ALMACENAMIENTO DRIVE ============== -->
+  <DriveAccessSection />
+
+  <!-- ============== SOLICITUD FUNCIONARIO EN TERMINOS ============== -->
+  <SectionHeader
+    tone="ink"
+    title="Solicitud funcionario en términos · Registro"
+  />
+  <SheetsEmbed
+    src={LINKS.sheets.registroTerminos}
+    title="Solicitud de registro de términos"
+    height={460}
+  />
+
+  <!-- ============== VISORES Y TOURS ============== -->
+  <VisoresGrid visores={visores} columns={4} />
+
+  <!-- ============== TOUR SEMANAL SUP ============== -->
+  <SectionHeader tone="forest-deep" title="Tour Semanal SUP" />
+  <section class="mx-auto max-w-6xl px-6 py-8 sm:py-10">
+    <div class="flex flex-col gap-6">
+      <MediaImage
+        src="/assets/images/shared/tour-semanal-sup.webp"
+        alt="Tour Semanal SUP · preview"
+        aspect="auto"
+      />
+      <Button href={LINKS.sheets.tourSemanalSup} size="lg" block external>
+        Ver Tour Semanal SUP
+      </Button>
+    </div>
+  </section>
+
+  <!-- ============== IMPORT DE CALIFICADAS ============== -->
+  <CalificadasImportSection showNote={false} showExtractosCta={false} />
+
+  <!-- ============== TURNO 1 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 1"
+    title="Creación de órdenes de servicio"
+  />
+  <NumberedActionList
+    columns={2}
+    actions={[
+      {
+        label: 'Ingreso Gabriela Crear',
+        href: LINKS.gabriela.login,
+        external: true,
+      },
+      {
+        label: 'Creador Órdenes Tour',
+        href: LINKS.forms.crearOrdenServicio,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 2 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 2"
+    title="Procesamiento envío respuesta usuario"
+  />
+  <NumberedActionList
+    columns={2}
+    actions={[
+      {
+        label: 'Ingresa Gabriela Calificar',
+        href: LINKS.gabriela.calificar,
+        external: true,
+      },
+      {
+        label: 'Reporte envío de órdenes',
+        href: LINKS.forms.reporteEnvioOrdenes,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 3 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 3"
+    title="Procedimiento calidad final de la orden"
+  />
+  <NumberedActionList
+    columns={3}
+    actions={[
+      {
+        label: 'Tour Calidad',
+        href: LINKS.sheets.enviadasDia,
+        external: true,
+      },
+      {
+        label: 'Gestión General',
+        href: LINKS.sheets.activacionFuncionarios,
+        external: true,
+      },
+      {
+        label: 'Procesamiento Final Órdenes',
+        href: LINKS.forms.procesamientoFinalOrdenes,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 4 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 4"
+    title="Control de órdenes telefónicas"
+  />
+  <NumberedActionList
+    columns={3}
+    actions={[
+      {
+        label: 'Formulario solicitud orden de servicio telefónica',
+        href: LINKS.forms.osTelefonicas,
+        external: true,
+      },
+      {
+        label: 'Activar funcionarios en términos',
+        href: LINKS.forms.funcionarioEnTerminosViewform,
+        external: true,
+      },
+      {
+        label: 'Módulo de consultas telefónicas',
+        href: LINKS.sheets.telefonicas.base,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 5 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 5"
+    title="Procedimiento calidad final de la orden"
+  />
+  <ActionBand
+    note="Cierre de transacciones pendientes del día (exclusivo de la líder Calidad)"
+    actions={[
+      {
+        label: 'Reporte de transacciones pendientes',
+        href: LINKS.forms.transaccionesPendientes,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== REPORTE DE ROJOS GABRIELA ============== -->
+  <section class="bg-red-900 text-cream-50">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-10 sm:py-12"
+    >
+      <a
+        href={LINKS.forms.reporteRojosGabriela}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center border border-cream-50/50 px-6 py-3 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors hover:border-cream-50 hover:bg-cream-50/10 focus-visible:ring-2 focus-visible:ring-cream-50 focus-visible:outline-none"
+      >
+        Reporte de rojos Gabriela
+      </a>
+    </div>
+  </section>
+</PanelLayout>

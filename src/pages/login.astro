@@ -1,36 +1,33 @@
 ---
-import { Image } from 'astro:assets';
-
 import MainLayout from '@layouts/MainLayout.astro';
 import { ALLOWED_DOMAIN } from '@lib/infrastructure/firebase/auth';
-import familiaImg from '@assets/familiaIMG.webp';
 ---
 
 <MainLayout
   title="Acceder · PANELES-CJI"
   description="Acceso restringido a cuentas del dominio centrojuridicointernacional.com."
 >
-  <section class="relative grid place-items-center min-h-[80vh] px-6 py-16 sm:py-24">
+  <section
+    class="relative grid min-h-[80vh] place-items-center px-6 py-16 sm:py-24"
+  >
     <div class="absolute inset-0 -z-10 overflow-hidden">
-      <Image
-        src={familiaImg}
+      <img
+        src="/assets/images/shared/familia.webp"
         alt=""
-        widths={[640, 960, 1280, 1920]}
-        sizes="100vw"
         loading="eager"
         decoding="async"
-        class="w-full h-full object-cover"
+        class="h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-forest-950/65"></div>
     </div>
 
     <div
-      class="w-full max-w-md p-8 bg-cream-50/95 backdrop-blur-sm shadow-2xl ring-1 ring-gold-500/30 sm:p-10"
+      class="w-full max-w-md bg-cream-50/95 p-8 shadow-2xl ring-1 ring-gold-500/30 backdrop-blur-sm sm:p-10"
     >
       <div class="flex flex-col gap-6 text-center">
         <div class="flex flex-col gap-2">
           <p
-            class="text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+            class="text-[10px] font-medium tracking-[0.32em] text-gold-700 uppercase"
           >
             Centro Jurídico Internacional
           </p>
@@ -39,7 +36,7 @@ import familiaImg from '@assets/familiaIMG.webp';
           >
             Acceder
           </h1>
-          <div class="flex justify-center mt-2">
+          <div class="mt-2 flex justify-center">
             <span class="block h-px w-12 bg-gold-500"></span>
           </div>
         </div>
@@ -52,7 +49,7 @@ import familiaImg from '@assets/familiaIMG.webp';
         <button
           type="button"
           data-login-button
-          class="inline-flex items-center justify-center gap-3 px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:opacity-50"
+          class="inline-flex items-center justify-center gap-3 bg-forest-900 px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors hover:bg-forest-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -65,14 +62,14 @@ import familiaImg from '@assets/familiaIMG.webp';
             aria-hidden="true"
             class="h-4 w-4 text-gold-400"
           >
-            <path d="M12 2v4" />
-            <path d="m6.31 6.31 2.83 2.83" />
-            <path d="M2 12h4" />
-            <path d="m6.31 17.69 2.83-2.83" />
-            <path d="M12 18v4" />
-            <path d="m17.69 17.69-2.83-2.83" />
-            <path d="M22 12h-4" />
-            <path d="m17.69 6.31-2.83 2.83" />
+            <path d="M12 2v4"></path>
+            <path d="m6.31 6.31 2.83 2.83"></path>
+            <path d="M2 12h4"></path>
+            <path d="m6.31 17.69 2.83-2.83"></path>
+            <path d="M12 18v4"></path>
+            <path d="m17.69 17.69-2.83-2.83"></path>
+            <path d="M22 12h-4"></path>
+            <path d="m17.69 6.31-2.83 2.83"></path>
           </svg>
           <span data-login-label>Continuar con Google</span>
         </button>
@@ -81,7 +78,7 @@ import familiaImg from '@assets/familiaIMG.webp';
           data-login-error
           hidden
           role="alert"
-          class="text-sm text-red-700 bg-red-50 px-4 py-3 border border-red-200"
+          class="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
         </p>
       </div>

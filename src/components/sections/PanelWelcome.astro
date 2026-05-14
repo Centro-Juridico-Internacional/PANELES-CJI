@@ -7,12 +7,12 @@ interface Props {
 const { panelName, homeHref = '/' } = Astro.props;
 ---
 
-<section class="mx-auto py-10 px-6 max-w-6xl sm:py-12">
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
   <div class="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10">
     <div>
       <a
         href={homeHref}
-        class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium tracking-[0.2em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+        class="inline-flex items-center gap-2 bg-forest-900 px-5 py-2.5 text-xs font-medium tracking-[0.2em] text-cream-50 uppercase transition-colors hover:bg-forest-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -25,21 +25,19 @@ const { panelName, homeHref = '/' } = Astro.props;
           aria-hidden="true"
           class="h-3.5 w-3.5"
         >
-          <path d="m12 19-7-7 7-7" />
-          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
         </svg>
         Inicio
       </a>
     </div>
     <div class="flex flex-col gap-1 sm:text-right">
       <p
-        class="text-[10px] font-medium tracking-[0.32em] uppercase text-gold-700"
+        class="text-[10px] font-medium tracking-[0.32em] text-gold-700 uppercase"
       >
         Bienvenido funcionario
       </p>
-      <h2
-        class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
-      >
+      <h2 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
         {panelName}
       </h2>
     </div>

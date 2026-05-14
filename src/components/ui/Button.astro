@@ -1,0 +1,68 @@
+---
+/**
+ * Botón estándar del proyecto.
+ *
+ * Variantes:
+ * - primary  → fondo `bg-forest-900`, texto `cream-50`.
+ * - outlined → borde `forest-800/30`, texto `forest-800`, hover dorado.
+ *
+ * Tamaños:
+ * - md → `px-5 py-3` (default, matchea el patrón mayoritario inline).
+ * - lg → `px-5 py-4` (botón "block" full-width).
+ *
+ * Otros props:
+ * - block    → si true, el botón usa `w-full`.
+ * - external → marca `target="_blank"` + `rel="noopener noreferrer"`.
+ */
+import { externalAttrs } from '@utils/external-attrs';
+
+type Variant = 'primary' | 'outlined';
+type Size = 'md' | 'lg';
+
+interface Props {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  block?: boolean;
+  external?: boolean;
+  /** Clases extra (uso esporádico para ajustes puntuales). */
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  block = false,
+  external = false,
+  class: extraClass,
+} = Astro.props;
+
+const variantClasses: Record<Variant, string> = {
+  primary:
+    'bg-forest-900 text-cream-50 transition-colors hover:bg-forest-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none',
+  outlined:
+    'border border-forest-800/30 text-forest-800 transition-colors hover:border-gold-500 hover:text-forest-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none',
+};
+
+const sizeClasses: Record<Size, string> = {
+  md: 'px-5 py-3',
+  lg: 'px-5 py-4',
+};
+
+const widthClass = block ? 'w-full' : '';
+---
+
+<a
+  href={href}
+  {...externalAttrs(external)}
+  class:list={[
+    'inline-flex items-center justify-center text-xs font-medium tracking-[0.18em] uppercase',
+    variantClasses[variant],
+    sizeClasses[size],
+    widthClass,
+    extraClass,
+  ]}
+>
+  <slot />
+</a>

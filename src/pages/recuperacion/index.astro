@@ -5,6 +5,7 @@ import LogoCardsGrid from '@components/sections/LogoCardsGrid.astro';
 import MediaSection from '@components/sections/MediaSection.astro';
 import PanelWelcome from '@components/sections/PanelWelcome.astro';
 import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import { LINKS } from '@data/external-links';
 import PanelLayout from '@layouts/PanelLayout.astro';
 ---
 
@@ -15,33 +16,59 @@ import PanelLayout from '@layouts/PanelLayout.astro';
   <MediaSection
     title="Módulo de solicitud de órdenes"
     imageAlt="Teléfono móvil con apps"
+    imageSrc="/assets/images/recuperacion/smartphone.webp"
     ctas={[
-      { label: 'Solicitud OS Telefónicas', href: '#' },
-      { label: 'Solicitud OS GENERAL', href: '#' },
+      {
+        label: 'Solicitud OS Telefónicas',
+        href: LINKS.forms.osTelefonicas,
+        external: true,
+      },
+      {
+        label: 'Solicitud OS GENERAL',
+        href: LINKS.forms.osGeneral,
+        external: true,
+      },
     ]}
   />
 
   <ActionBand
     actions={[
-      { label: 'Calificar Órdenes (exclusivo líder)', href: '#' },
-      { label: 'Acceso Órdenes de Servicio Drive', href: '#' },
+      {
+        label: 'Calificar Órdenes (exclusivo líder)',
+        href: LINKS.forms.calificarOrdenes,
+        external: true,
+      },
+      {
+        label: 'Acceso Órdenes de Servicio Drive',
+        href: LINKS.cji.crearOrden,
+        external: true,
+      },
     ]}
   />
 
   <MediaSection
     title="Acceso almacenamiento Drive"
     imageAlt="Google Drive"
-    ctas={[{ label: 'Órdenes de servicio · Buscar', href: '#' }]}
+    imageSrc="/assets/images/shared/drive-logo.webp"
+    ctas={[
+      {
+        label: 'Órdenes de servicio · Buscar',
+        href: LINKS.cji.buscarOrden,
+        external: true,
+      },
+    ]}
   />
 
   <MediaSection
     title="Descargue liquidador de créditos al día"
     imageAlt="Hoja de cálculo de liquidación"
+    imageSrc="/assets/images/recuperacion/liquidador-intereses.webp"
     ctas={[
       {
         label: 'Descargar liquidador Centro',
-        href: '#',
+        href: LINKS.sheets.liquidadorCreditos,
         variant: 'link',
+        external: true,
       },
     ]}
   />
@@ -49,7 +76,15 @@ import PanelLayout from '@layouts/PanelLayout.astro';
   <MediaSection
     title="Tour semanal · Gestión de órdenes"
     imageAlt="Reporte semanal de gestión"
-    ctas={[{ label: 'Ingresar al Tour', href: '#', variant: 'link' }]}
+    imageSrc="/assets/images/shared/tour-semanal-preview.webp"
+    ctas={[
+      {
+        label: 'Ingresar al Tour',
+        href: LINKS.sheets.tourSemanalSup,
+        variant: 'link',
+        external: true,
+      },
+    ]}
   />
 
   <LogoCardsGrid
@@ -57,31 +92,56 @@ import PanelLayout from '@layouts/PanelLayout.astro';
       {
         caption: 'FREDERIC K',
         imageAlt: 'Go Ely',
-        cta: { label: 'Ingresar', href: '#' },
+        imageSrc: '/assets/images/recuperacion/go-ely-login.webp',
+        cta: {
+          label: 'Ingresar',
+          href: LINKS.cji.cartera,
+          external: true,
+        },
       },
       {
         caption: 'GABRIELA',
         imageAlt: 'Acceso Sistema',
-        cta: { label: 'Ingresar', href: '#' },
+        imageSrc: '/assets/images/recuperacion/cjinegocios-acceso.webp',
+        cta: {
+          label: 'Ingresar',
+          href: LINKS.gabriela.login,
+          external: true,
+        },
       },
       {
         caption: 'EXPEDIENTES',
         imageAlt: 'Liquidador de pagos',
-        cta: { label: 'Descargar', href: '#' },
+        imageSrc: '/assets/images/recuperacion/formulario-obligaciones.webp',
+        cta: {
+          label: 'Descargar',
+          href: LINKS.drive.liquidadorPagos,
+          external: true,
+        },
       },
       {
         imageAlt: 'Google Drive',
-        cta: { label: 'INGRESAR', href: '#' },
+        imageSrc: '/assets/images/shared/drive-logo.webp',
+        cta: {
+          label: 'INGRESAR',
+          href: LINKS.drive.expedientesU0,
+          external: true,
+        },
       },
       {
         imageAlt: 'Alfresco',
-        cta: { label: 'INGRESAR ALFRESCO', href: '#' },
+        imageSrc: '/assets/images/recuperacion/alfresco-logo.webp',
+        cta: {
+          label: 'INGRESAR ALFRESCO',
+          href: LINKS.alfrescoCjinegocios,
+          external: true,
+        },
       },
     ]}
   />
 
   <SheetsEmbed
-    src="https://docs.google.com/spreadsheets/d/PLACEHOLDER/pubhtml?widget=true&headers=false"
+    src={LINKS.sheets.tourRecuperacion2024}
     title="V.TOUR RECUPERACIÓN 2024"
     height={520}
   />
@@ -89,6 +149,14 @@ import PanelLayout from '@layouts/PanelLayout.astro';
   <MediaSection
     title="Tour de gestión Frederick"
     imageAlt="Vista del tour de gestión"
-    ctas={[{ label: 'Ingresar', href: '#', variant: 'link' }]}
+    imageSrc="/assets/images/recuperacion/recuperadores-listado.webp"
+    ctas={[
+      {
+        label: 'Ingresar',
+        href: LINKS.cji.cjicarteraTour,
+        variant: 'link',
+        external: true,
+      },
+    ]}
   />
 </PanelLayout>

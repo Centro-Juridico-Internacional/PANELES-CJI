@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# PANELES-CJI
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Portal interno del **Centro Jurídico Internacional**. Centraliza los flujos operativos diarios de cada departamento (creación / calificación de órdenes, herramientas de Gabriela, tours semanales, sistema Alfresco, Drive, etc.) en una sola plataforma autenticada con Google.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- **Astro 6** (SSG, output estático)
+- **TailwindCSS v4** con tokens `@theme` (paleta forest / gold / cream)
+- **TypeScript** strict + path aliases (`@components`, `@layouts`, `@lib`, `@data`, `@utils`, `@styles`, `@/*`)
+- **Firebase**:
+  - Auth (Google OAuth · restricción de dominio `@centrojuridicointernacional.com`)
+  - Firestore (allowlists para paneles de Cartera / RRHH, super-admin)
+  - Hosting (sitio estático, headers de seguridad)
+- **Fraunces** (serif) + **Inter** (sans) vía Google Fonts
+- **Prettier** + plugins `astro` y `tailwindcss`
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura de paneles
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+8 paneles departamentales, accesibles solo con cuenta corporativa:
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Slug                               | Acceso                  | Subpáginas                                                                            |
+| ---------------------------------- | ----------------------- | ------------------------------------------------------------------------------------- |
+| `calidad`                          | dominio CJI             | `/procesamiento`                                                                      |
+| `coordinacion-operativa`           | dominio CJI             | `/procesamiento`                                                                      |
+| `juridica`                         | dominio CJI             | `/modulo-juridica`, `/modulo-lideres-juridica`, `/modulo-auditoria`, `/modulo-sg-sst` |
+| `recuperacion`                     | dominio CJI             | —                                                                                     |
+| `comercial`, `desarrollos`, `rrhh` | dominio CJI             | —                                                                                     |
+| `cartera`                          | **allowlist Firestore** | —                                                                                     |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+El panel `/admin` (solo super-admin `desarrollo1@`) gestiona las allowlists de Cartera y RRHH desde la UI.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Comandos
 
-## 🧞 Commands
+| Comando                      | Acción                         |
+| ---------------------------- | ------------------------------ |
+| `npm install`                | Instalar dependencias          |
+| `npm run dev`                | Dev server en `localhost:4321` |
+| `npm run build`              | Build estático a `dist/`       |
+| `npm run preview`            | Servir `dist/` localmente      |
+| `npm run lint` / `typecheck` | `astro check`                  |
+| `npm run format`             | Aplicar Prettier al repo       |
+| `npm run format:check`       | Verificar formato (CI)         |
 
-All commands are run from the root of the project, from a terminal:
+## Convenciones del proyecto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Reglas operativas detalladas en `CLAUDE.md` (raíz) — Clean Code, Clean Architecture, naming, accesibilidad, performance, seguridad.
+- **Nunca** se hace `git push` / `firebase deploy` automático: solo cuando el usuario lo solicita explícitamente.
+- Imágenes en WebP/SVG bajo `public/assets/images/{shared,calidad,coordinacion-operativa,juridica,recuperacion}/`. Fotos del staff en `public/staff/`.
+- URLs externas centralizadas en `src/data/external-links.ts` (`LINKS.gabriela`, `LINKS.sheets`, `LINKS.forms`, etc.). Las páginas y componentes consumen del catálogo, nunca hardcodean.
+- Datasets de UI en `src/data/`: `departments/`, `visores-tours.ts`, `juridica-workflows.ts`, `quick-links.ts`.
+- Clean Architecture en `src/lib/`: `domain/` (modelos), `application/` (casos de uso), `infrastructure/` (Firebase).
 
-## 👀 Want to learn more?
+## Deploy
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Hosting estático en Firebase. La estructura de despliegue se define en `firebase.json` (servir `dist/`, headers de seguridad globales, cache inmutable para `_astro/`). Las reglas de Firestore en `firestore.rules`.
+
+Comando manual (solo cuando se autoriza): `npx firebase deploy --only hosting,firestore:rules`.

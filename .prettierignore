@@ -1,0 +1,30 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# public assets (no reformat de archivos estaticos)
+public/
+
+# generated / lockfiles
+package-lock.json
+firebase-debug.log
+firestore-debug.log
+
+# Firebase
+.firebase/
+.runtimeconfig.json
+
+# env
+.env
+.env.*
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Claude local
+.claude/settings.local.json

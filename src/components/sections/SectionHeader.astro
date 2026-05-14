@@ -1,0 +1,79 @@
+---
+import type { Cta } from '@/types/cta';
+import { externalAttrs } from '@utils/external-attrs';
+
+type SectionHeaderTone = 'forest' | 'forest-deep' | 'ink' | 'gold';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  ctas?: readonly Cta[];
+  /**
+   * Color de fondo del banderin.
+   * - forest (default) = verde corporativo (forest-900)
+   * - forest-deep      = verde casi negro (forest-950)
+   * - ink              = neutro oscuro (ink)
+   * - gold             = dorado champagne (gold-800), reservado para turnos
+   */
+  tone?: SectionHeaderTone;
+}
+
+const { title, eyebrow, ctas = [], tone = 'forest' } = Astro.props;
+
+const toneClasses: Record<SectionHeaderTone, string> = {
+  forest: 'bg-forest-900',
+  'forest-deep': 'bg-forest-950',
+  ink: 'bg-ink',
+  gold: 'bg-gold-800',
+};
+
+const isGold = tone === 'gold';
+const eyebrowClass = isGold ? 'text-gold-100' : 'text-gold-400';
+const ctaClass = isGold
+  ? 'border-cream-50/40 hover:bg-cream-50/10 hover:border-cream-50 focus-visible:ring-cream-50'
+  : 'border-gold-500/40 hover:bg-gold-500/10 hover:border-gold-500 focus-visible:ring-gold-300';
+---
+
+<section class:list={['text-cream-50', toneClasses[tone]]}>
+  <div class="mx-auto max-w-6xl px-6 py-6 sm:py-7">
+    <div class="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
+      <div>
+        {
+          eyebrow && (
+            <p
+              class:list={[
+                'text-[10px] font-medium tracking-[0.32em] uppercase',
+                eyebrowClass,
+              ]}
+            >
+              {eyebrow}
+            </p>
+          )
+        }
+        <h2
+          class="mt-1 font-serif text-2xl leading-tight font-medium text-cream-50 sm:text-3xl"
+        >
+          {title}
+        </h2>
+      </div>
+      {
+        ctas.length > 0 && (
+          <div class="flex flex-col gap-2 sm:min-w-fit">
+            {ctas.map((cta) => (
+              <a
+                href={cta.href}
+                {...externalAttrs(cta.external)}
+                class:list={[
+                  'inline-flex items-center justify-center border px-4 py-2 text-[11px] font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                  ctaClass,
+                ]}
+              >
+                {cta.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

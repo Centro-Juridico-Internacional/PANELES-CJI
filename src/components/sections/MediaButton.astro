@@ -1,0 +1,40 @@
+---
+/**
+ * Bloque "imagen + botón grande full-width" en dos columnas.
+ *
+ * Caso de uso: secciones tipo "Informe semanal" donde se muestra una
+ * imagen-preview y a su lado un único CTA prominente. Se diferencia de
+ * `MediaSection` en que no tiene `<h2>` ni lista de CTAs — sólo botón.
+ */
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
+
+type Aspect = '4/3' | '16/9' | '1/1' | 'auto';
+
+interface Props {
+  imageSrc?: string;
+  imageAlt?: string;
+  imageAspect?: Aspect;
+  ctaHref: string;
+  ctaLabel: string;
+  ctaExternal?: boolean;
+}
+
+const {
+  imageSrc,
+  imageAlt = '',
+  imageAspect = 'auto',
+  ctaHref,
+  ctaLabel,
+  ctaExternal = false,
+} = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-6 py-8 sm:py-10">
+  <div class="grid gap-6 md:grid-cols-2 md:items-center md:gap-10">
+    <MediaImage src={imageSrc} alt={imageAlt} aspect={imageAspect} />
+    <Button href={ctaHref} size="lg" block external={ctaExternal}>
+      {ctaLabel}
+    </Button>
+  </div>
+</section>

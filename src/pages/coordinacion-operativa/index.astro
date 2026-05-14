@@ -1,36 +1,23 @@
 ---
 import HeroPanel from '@components/sections/HeroPanel.astro';
-import Infographic from '@components/sections/Infographic.astro';
 import ModuleCard from '@components/sections/ModuleCard.astro';
 import PanelWelcome from '@components/sections/PanelWelcome.astro';
-import TwoColumn from '@components/sections/TwoColumn.astro';
 import VideoRecepcionSection from '@components/sections/VideoRecepcionSection.astro';
 import PanelLayout from '@layouts/PanelLayout.astro';
 ---
 
 <PanelLayout slug="coordinacion-operativa">
   <HeroPanel slug="coordinacion-operativa" />
-
-  <TwoColumn>
-    <Infographic
-      alt="Trayectoria y reconocimientos · 25 años · Forbes · Heroína · Revista Dinero"
-      caption="Trayectoria y reconocimientos"
-      aspect="16/9"
-    />
-    <ModuleCard
-      title="Módulo Coordinación"
-      imageAlt="Equipo Coordinación"
-      cta={{ label: 'INGRESAR MÓDULO', href: '#' }}
-    />
-  </TwoColumn>
-
+  <PanelWelcome panelName="Coordinación Operativa" />
   <VideoRecepcionSection>
     <ModuleCard
       title="Módulo Coordinación Operativa"
       imageAlt="Equipo Coordinación Operativa"
-      cta={{ label: 'INGRESAR MÓDULO', href: '#' }}
+      imageSrc="/assets/images/shared/familia.webp"
+      cta={{
+        label: 'INGRESAR MÓDULO',
+        href: '/coordinacion-operativa/procesamiento',
+      }}
     />
   </VideoRecepcionSection>
-
-  <PanelWelcome panelName="Coordinación Operativa" />
 </PanelLayout>

@@ -1,0 +1,35 @@
+---
+/**
+ * Bloque "Acceso almacenamiento Drive" — repetido tal cual en múltiples
+ * subpáginas (calidad/procesamiento, coordinacion-operativa/procesamiento,
+ * juridica/modulo-juridica, …). Misma imagen, mismos 3 botones, mismos links.
+ *
+ * Si las URLs de Crear / Buscar / Expedientes cambian, actualizar UN solo
+ * sitio (este archivo) y se propaga a todas las páginas que lo usan.
+ */
+import MediaSection from '@components/sections/MediaSection.astro';
+import { LINKS } from '@data/external-links';
+---
+
+<MediaSection
+  title="Acceso almacenamiento Drive"
+  imageSrc="/assets/images/shared/drive-logo.webp"
+  imageAlt="Google Drive"
+  ctas={[
+    {
+      label: 'Órdenes de Servicio · Crear',
+      href: LINKS.cji.crearOrden,
+      external: true,
+    },
+    {
+      label: 'Órdenes de Servicio · Buscar',
+      href: LINKS.cji.buscarOrden,
+      external: true,
+    },
+    {
+      label: 'Expedientes · Crear o Buscar',
+      href: LINKS.cji.crearExpediente,
+      external: true,
+    },
+  ]}
+/>

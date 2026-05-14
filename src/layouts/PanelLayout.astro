@@ -27,10 +27,7 @@ const requiresAllowlist = department.access === 'allowlist';
   <AuthGate>
     {
       requiresAllowlist ? (
-        <AllowlistGate
-          panelSlug={department.slug}
-          panelName={department.name}
-        >
+        <AllowlistGate panelSlug={department.slug} panelName={department.name}>
           <slot />
           <QuickLinksFooter />
         </AllowlistGate>

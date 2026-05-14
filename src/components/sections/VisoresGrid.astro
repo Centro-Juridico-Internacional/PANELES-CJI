@@ -1,0 +1,61 @@
+---
+/**
+ * Grid de visores/tours como tarjetas (ModuleCard).
+ *
+ * Encapsula el patrón "SectionHeader forest-deep · Visores · Tours + section + ul grid
+ * + ModuleCards" que se repetía en juridica/modulo-juridica,
+ * juridica/modulo-lideres-juridica y coordinacion-operativa/procesamiento.
+ *
+ * Cada entrada de `visores` puede tener un `ctaLabel` opcional para overridear
+ * el texto del botón ("Ver tour" por defecto). Esto soporta los casos donde
+ * la página específica usa labels como "Tour Dependencia", "Tour Semanal" o
+ * "Ingrese Tour Semanal SUP".
+ */
+import ModuleCard from '@components/sections/ModuleCard.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import type { VisorTour } from '@data/visores-tours';
+
+type Columns = 3 | 4;
+
+interface VisorEntry extends VisorTour {
+  /** Override del label de CTA. Default: "Ver tour". */
+  ctaLabel?: string;
+}
+
+interface Props {
+  title?: string;
+  visores: readonly VisorEntry[];
+  /** Columnas máximas en breakpoint lg. Default 3. */
+  columns?: Columns;
+}
+
+const { title = 'Visores · Tours', visores, columns = 3 } = Astro.props;
+
+const gridClass: Record<Columns, string> = {
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+};
+---
+
+<SectionHeader tone="forest-deep" title={title} />
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
+  <ul class:list={['grid gap-6', gridClass[columns]]}>
+    {
+      visores.map((v) => (
+        <li>
+          <ModuleCard
+            title={v.title}
+            imageSrc={v.imageSrc}
+            imageAlt={v.imageAlt}
+            cta={{
+              label: v.ctaLabel ?? 'Ver tour',
+              href: v.href,
+              variant: 'button',
+              external: true,
+            }}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</section>

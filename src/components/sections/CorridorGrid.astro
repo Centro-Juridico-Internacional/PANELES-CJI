@@ -1,0 +1,64 @@
+---
+import { externalAttrs } from '@utils/external-attrs';
+
+type CorridorColor = 'orange' | 'red' | 'burgundy';
+
+interface Corridor {
+  number: number;
+  label?: string;
+  href?: string;
+  external?: boolean;
+  color: CorridorColor;
+}
+
+interface Props {
+  corridors: readonly Corridor[];
+  title?: string;
+}
+
+const { corridors, title } = Astro.props;
+
+const colorClasses: Record<CorridorColor, string> = {
+  orange: 'bg-orange-500 hover:bg-orange-600',
+  red: 'bg-red-600 hover:bg-red-700',
+  burgundy: 'bg-red-900 hover:bg-red-950',
+};
+---
+
+<section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+  {
+    title && (
+      <h3 class="mb-10 text-center font-serif text-2xl font-medium tracking-tight text-forest-900 sm:text-3xl">
+        {title}
+      </h3>
+    )
+  }
+  <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+    {
+      corridors.map((c) => (
+        <li class="flex flex-col items-center gap-3">
+          <a
+            href={c.href ?? '#'}
+            {...externalAttrs(c.external)}
+            class:list={[
+              'group flex aspect-square w-full flex-col items-center justify-center rounded-2xl px-4 py-4 text-cream-50 shadow-lg transition-all hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:outline-none',
+              colorClasses[c.color],
+            ]}
+          >
+            <span class="text-[10px] font-semibold tracking-[0.28em] text-cream-50/90 uppercase">
+              Corredor
+            </span>
+            <span class="mt-1 font-serif text-6xl leading-none font-bold sm:text-7xl">
+              {c.number}
+            </span>
+          </a>
+          {c.label && (
+            <p class="text-center text-[10px] font-medium tracking-[0.2em] text-forest-700/80 uppercase">
+              {c.label}
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,31 +1,36 @@
 ---
 import MediaImage from '@components/common/MediaImage.astro';
+import type { Cta } from '@/types/cta';
+import { externalAttrs } from '@utils/external-attrs';
 
-type CtaVariant = 'button' | 'link';
-
-interface Cta {
-  label: string;
-  href: string;
-  variant?: CtaVariant;
-}
+type Aspect = '4/3' | '16/9' | '1/1' | 'auto';
 
 interface Props {
   title: string;
   imageSrc?: string;
   imageAlt?: string;
   ctas?: readonly Cta[];
+  /** Relación de aspecto de la imagen. Default '4/3'. Usa 'auto' si la
+   *  imagen es un preview alto/ancho variable (ej. Informe semanal). */
+  aspect?: Aspect;
 }
 
-const { title, imageSrc, imageAlt = '', ctas = [] } = Astro.props;
+const {
+  title,
+  imageSrc,
+  imageAlt = '',
+  ctas = [],
+  aspect = '4/3',
+} = Astro.props;
 ---
 
-<section class="mx-auto py-12 px-6 max-w-6xl sm:py-16">
+<section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
   <div class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
-    <MediaImage src={imageSrc} alt={imageAlt} aspect="4/3" rounded="none" />
+    <MediaImage src={imageSrc} alt={imageAlt} aspect={aspect} rounded="none" />
 
     <div class="flex flex-col gap-5">
       <h2
-        class="font-serif text-3xl font-medium leading-tight text-forest-900 sm:text-4xl"
+        class="font-serif text-3xl leading-tight font-medium text-forest-900 sm:text-4xl"
       >
         {title}
       </h2>
@@ -36,7 +41,8 @@ const { title, imageSrc, imageAlt = '', ctas = [] } = Astro.props;
               cta.variant === 'link' ? (
                 <a
                   href={cta.href}
-                  class="group inline-flex items-center w-fit gap-1.5 text-sm font-medium tracking-wide text-forest-800 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                  {...externalAttrs(cta.external)}
+                  class="group inline-flex w-fit items-center gap-1.5 text-sm font-medium tracking-wide text-forest-800 hover:text-forest-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
                 >
                   <span class="border-b border-gold-500/60 pb-0.5 group-hover:border-gold-500">
                     {cta.label}
@@ -51,7 +57,8 @@ const { title, imageSrc, imageAlt = '', ctas = [] } = Astro.props;
               ) : (
                 <a
                   href={cta.href}
-                  class="inline-flex items-center justify-center px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-cream-50 bg-forest-900 transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+                  {...externalAttrs(cta.external)}
+                  class="inline-flex items-center justify-center bg-forest-900 px-5 py-3 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors hover:bg-forest-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {cta.label}
                 </a>

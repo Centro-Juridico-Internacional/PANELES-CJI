@@ -43,6 +43,7 @@ Estas reglas son obligatorias y tienen prioridad máxima.
   - git stash sin autorización
 
 Permitido:
+
 - git status
 - git diff
 - git log --oneline
@@ -53,6 +54,7 @@ Permitido:
 Usar SIEMPRE npm.
 
 Prohibido:
+
 - yarn
 - pnpm
 - bun
@@ -60,6 +62,7 @@ Prohibido:
 NO instalar paquetes sin autorización.
 
 NO ejecutar:
+
 - npm install
 - npm uninstall
 - npm update
@@ -68,6 +71,7 @@ sin autorización explícita.
 
 Si se necesita instalar algo:
 explicar primero:
+
 - qué paquete
 - para qué sirve
 - por qué se necesita
@@ -85,6 +89,7 @@ NO mover archivos críticos sin autorización.
 NO renombrar archivos críticos sin autorización.
 
 NO modificar:
+
 - .env
 - .env.local
 - variables sensibles
@@ -93,6 +98,7 @@ NO modificar:
 - secretos
 
 NO modificar configuración crítica sin explicar primero:
+
 - astro.config.mjs
 - tsconfig.json
 - package.json
@@ -102,6 +108,7 @@ NO modificar configuración crítica sin explicar primero:
 ## Comandos peligrosos
 
 Prohibido ejecutar:
+
 - rm -rf
 - sudo
 - chmod
@@ -172,20 +179,20 @@ git clean
 Usar esta estructura:
 
 src/
-  assets/
-  components/
-    ui/
-    layout/
-    sections/
-    common/
-  content/
-  data/
-  layouts/
-  lib/
-  pages/
-  styles/
-  types/
-  utils/
+assets/
+components/
+ui/
+layout/
+sections/
+common/
+content/
+data/
+layouts/
+lib/
+pages/
+styles/
+types/
+utils/
 
 public/
 
@@ -196,27 +203,33 @@ tsconfig.json
 ## Reglas de carpetas
 
 ### src/pages
+
 Responsabilidad:
 rutas y páginas Astro
 
 Reglas:
+
 - mantener páginas limpias
 - delegar UI a componentes
 - delegar lógica a lib/utils
 
 ### src/layouts
+
 Responsabilidad:
 layouts reutilizables
 
 Ejemplo:
+
 - MainLayout
 - DashboardLayout
 
 ### src/components/ui
+
 Responsabilidad:
 componentes pequeños reutilizables
 
 Ejemplo:
+
 - Button
 - Card
 - Badge
@@ -224,54 +237,66 @@ Ejemplo:
 - Modal
 
 ### src/components/layout
+
 Responsabilidad:
 estructura visual global
 
 Ejemplo:
+
 - Navbar
 - Footer
 - Sidebar
 
 ### src/components/sections
+
 Responsabilidad:
 bloques grandes de páginas
 
 Ejemplo:
+
 - Hero
 - Features
 - Pricing
 - Contact
 
 ### src/components/common
+
 Responsabilidad:
 componentes compartidos generales
 
 ### src/lib
+
 Responsabilidad:
 lógica de negocio
 
 Ejemplo:
+
 - services
 - adapters
 - integrations
 
 ### src/utils
+
 Responsabilidad:
 funciones puras reutilizables
 
 ### src/types
+
 Responsabilidad:
 tipos globales
 
 ### src/data
+
 Responsabilidad:
 datos estáticos
 
 ### src/assets
+
 Responsabilidad:
 assets procesados
 
 ### public
+
 Responsabilidad:
 archivos públicos sin procesamiento
 
@@ -335,6 +360,7 @@ dividir.
 Separación obligatoria:
 
 ## UI Layer
+
 Responsabilidad:
 renderizado y presentación
 
@@ -342,6 +368,7 @@ Ubicación:
 components/
 
 ## Application Layer
+
 Responsabilidad:
 casos de uso
 
@@ -349,6 +376,7 @@ Ubicación:
 lib/
 
 ## Domain Layer
+
 Responsabilidad:
 reglas de negocio
 
@@ -356,6 +384,7 @@ Ubicación:
 lib/domain/
 
 ## Infrastructure Layer
+
 Responsabilidad:
 APIs y servicios externos
 
@@ -506,6 +535,7 @@ Máximo 2 familias.
 Usar colores semánticos.
 
 Ejemplo:
+
 - primary
 - secondary
 - success

@@ -1,10 +1,10 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* Tipografía: Fraunces (serif moderno y cálido, no tradicional)
      pareada con Inter (sans neutra para UI/cuerpo). */
-  --font-serif: "Fraunces", "Georgia", "Times New Roman", serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: 'Fraunces', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Verde bosque corporativo CJI (extraído del footer oficial). */
   --color-forest-50: #ecf0ee;
@@ -49,11 +49,11 @@ html {
 }
 
 body {
-  font-feature-settings: "ss01", "cv01", "cv11";
+  font-feature-settings: 'ss01', 'cv01', 'cv11';
 }
 
 /* Mejor renderizado de la pareja serif/sans */
 .font-serif {
-  font-feature-settings: "lnum";
+  font-feature-settings: 'lnum';
   letter-spacing: -0.005em;
 }

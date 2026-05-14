@@ -1,16 +1,103 @@
 ---
-import UnderConstruction from '@components/common/UnderConstruction.astro';
+import MediaImage from '@components/common/MediaImage.astro';
+import CalificadasImportSection from '@components/sections/CalificadasImportSection.astro';
+import CtaStack from '@components/sections/CtaStack.astro';
+import DriveAccessSection from '@components/sections/DriveAccessSection.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import MediaButton from '@components/sections/MediaButton.astro';
+import NumberedActionList from '@components/sections/NumberedActionList.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import VisoresGrid from '@components/sections/VisoresGrid.astro';
+import { LINKS } from '@data/external-links';
+import {
+  HERRAMIENTAS_JURIDICOS_CTAS,
+  PASO_A_PASO_ORDENES,
+  VISOR_TOURS_CTAS,
+} from '@data/juridica-workflows';
+import { pickVisores } from '@data/visores-tours';
 import PanelLayout from '@layouts/PanelLayout.astro';
+
+const visores = pickVisores([
+  'ordenesGeneral',
+  'asignacionTelGeneral',
+  'tourGabriela',
+]);
 ---
 
 <PanelLayout
   slug="juridica"
   title="Módulo Jurídica · PANELES-CJI"
-  description="Submódulo Jurídica · en construcción."
+  description="Procedimientos operativos del módulo Jurídica."
 >
-  <UnderConstruction
-    panelName="Módulo Jurídica"
-    returnHref="/juridica"
-    returnLabel="Volver a Jurídica"
+  <HeroPanel slug="juridica" />
+  <PanelWelcome panelName="Módulo Jurídica" />
+
+  <!-- ============== HERO 3-COL: Funcionarios + Herramientas + Visor de Tours ============== -->
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-8 lg:grid-cols-3 lg:items-start lg:gap-10">
+      <!-- COL 1: Funcionarios -->
+      <div class="flex flex-col gap-4">
+        <MediaImage
+          src="/assets/images/juridica/funcionarios.webp"
+          alt="Funcionarios Jurídica · Sustanciadores"
+          aspect="4/3"
+        />
+        <div class="text-center">
+          <h3
+            class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
+          >
+            Funcionarios Jurídica
+          </h3>
+          <p
+            class="mt-1 text-[11px] font-medium tracking-[0.28em] text-forest-700/70 uppercase"
+          >
+            Sustanciadores
+          </p>
+        </div>
+      </div>
+
+      <!-- COL 2: HERRAMIENTAS JURÍDICOS -->
+      <CtaStack
+        title="Herramientas Jurídicos"
+        ctas={HERRAMIENTAS_JURIDICOS_CTAS}
+      />
+
+      <!-- COL 3: VISOR DE TOURS -->
+      <CtaStack title="Visor de Tours" ctas={VISOR_TOURS_CTAS} />
+    </div>
+  </section>
+
+  <!-- ============== PASO A PASO · Gestión de órdenes asignadas ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Paso a paso · Gestión de órdenes asignadas"
+  />
+  <NumberedActionList columns={3} actions={PASO_A_PASO_ORDENES} />
+
+  <!-- ============== ACCESO ALMACENAMIENTO DRIVE ============== -->
+  <DriveAccessSection />
+
+  <!-- ============== IMPORT DE CALIFICADAS ============== -->
+  <CalificadasImportSection />
+
+  <!-- ============== VISORES · TOURS ============== -->
+  <VisoresGrid visores={visores} />
+
+  <!-- ============== INFORME SEMANAL ============== -->
+  <SectionHeader tone="forest-deep" title="Informe semanal" />
+  <MediaButton
+    imageSrc="/assets/images/shared/informe-semanal.webp"
+    imageAlt="Informe semanal · preview"
+    ctaHref={LINKS.sheets.tourSemanal}
+    ctaLabel="Ver Tour Semanal"
+    ctaExternal
+  />
+  <MediaButton
+    imageSrc="/assets/images/shared/tour-semanal-preview.webp"
+    imageAlt="Informe semanal · preview"
+    ctaHref={LINKS.sheets.tourSemanalSup}
+    ctaLabel="Ver Tour Semanal"
+    ctaExternal
   />
 </PanelLayout>

@@ -1,0 +1,389 @@
+---
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
+import ActionBand from '@components/sections/ActionBand.astro';
+import CorridorGrid from '@components/sections/CorridorGrid.astro';
+import DriveAccessSection from '@components/sections/DriveAccessSection.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import MediaSection from '@components/sections/MediaSection.astro';
+import ModuleCard from '@components/sections/ModuleCard.astro';
+import NumberedActionList from '@components/sections/NumberedActionList.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import TwoColumn from '@components/sections/TwoColumn.astro';
+import { LINKS } from '@data/external-links';
+import PanelLayout from '@layouts/PanelLayout.astro';
+---
+
+<PanelLayout
+  slug="calidad"
+  title="Procesamiento · Calidad · PANELES-CJI"
+  description="Procedimientos operativos del panel Calidad."
+>
+  <HeroPanel slug="calidad" />
+  <PanelWelcome panelName="Procesamiento" />
+
+  <!-- ============== TURNO 1 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 1"
+    title="Creación de órdenes de servicio"
+    ctas={[
+      {
+        label: 'Ingreso correo electrónico',
+        href: LINKS.mail.inbox0,
+        external: true,
+      },
+      {
+        label: 'V.Tour Asignación Tel y General 2024',
+        href: LINKS.sheets.asignacionTelGeneral2024TabTel,
+        external: true,
+      },
+    ]}
+  />
+  <NumberedActionList
+    columns={5}
+    actions={[
+      {
+        label: 'Ingreso Gabriela Crear',
+        href: LINKS.gabriela.login,
+        external: true,
+      },
+      {
+        label: 'Crea Carpeta digital en servidor (Local)',
+        href: LINKS.legacy.servidorArchivos,
+        external: true,
+      },
+      {
+        label: 'Formulario Crear Orden de Servicio',
+        href: LINKS.forms.crearOrdenServicio,
+        external: true,
+      },
+      {
+        label: 'Correo confirmación de orden al usuario',
+        href: LINKS.mail.composeU1,
+        external: true,
+      },
+      {
+        label: 'Archivo Documentación en Carpeta digital',
+        href: LINKS.drive.archivoDocumentacion,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== INGRESO DRIVE ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Ingreso Drive · Órdenes y Expedientes"
+  />
+  <DriveAccessSection />
+
+  <!-- ============== TURNO 2 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 2"
+    title="Procedimiento envío respuesta al usuario"
+    ctas={[
+      {
+        label: 'Ingreso correo electrónico',
+        href: LINKS.mail.inbox1,
+        external: true,
+      },
+      {
+        label: 'Visor de enviadas',
+        href: LINKS.sheets.visorEnviadas,
+        external: true,
+      },
+    ]}
+  />
+  <NumberedActionList
+    columns={2}
+    actions={[
+      {
+        label: 'Ingresa Gabriela · Calificar',
+        href: LINKS.gabriela.calificar,
+        external: true,
+      },
+      {
+        label: 'Reporte envío de órdenes',
+        href: LINKS.forms.reporteEnvioOrdenes,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 3 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 3"
+    title="Procedimiento de calidad final de la orden"
+    ctas={[
+      {
+        label: 'Visor de enviadas',
+        href: LINKS.sheets.visorEnviadas,
+        external: true,
+      },
+    ]}
+  />
+  <NumberedActionList
+    columns={3}
+    actions={[
+      {
+        label: 'Procesamiento Final Órdenes',
+        href: LINKS.forms.procesamientoFinalOrdenes,
+        external: true,
+      },
+      {
+        label: 'Hoja "Enviadas día" · registrar procesamiento',
+        href: LINKS.sheets.enviadasDia,
+        external: true,
+      },
+      {
+        label: 'Grabación cápsulas de éxito (reporte)',
+        href: LINKS.forms.grabacionCapsulas,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TURNO 4 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 4"
+    title="Asignación de órdenes telefónicas y solicitadas profesionales"
+  />
+  <TwoColumn align="start">
+    <div class="flex flex-col gap-5">
+      <MediaImage
+        src="/assets/images/calidad/procesamiento/telefono.webp"
+        alt="Teléfono — solicitud telefónica"
+        aspect="4/3"
+      />
+      <Button
+        href={LINKS.sheets.telefonicas.consulteTelefonica}
+        variant="outlined"
+        external
+      >
+        Consulte solicitud telefónica · Nuevo
+      </Button>
+      <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+        Crear telefónicas
+      </h3>
+      <NumberedActionList
+        actions={[
+          {
+            label: 'Ingreso Gabriela Crear',
+            href: LINKS.gabriela.login,
+            external: true,
+          },
+          {
+            label: 'Crea Carpeta digital en servidor (Local)',
+            href: LINKS.legacy.servidorArchivos,
+            external: true,
+          },
+          {
+            label: 'Formulario Crear Orden de Servicio',
+            href: LINKS.forms.crearOrdenServicio,
+            external: true,
+          },
+          {
+            label: 'Correo confirmación de orden al usuario',
+            href: LINKS.mail.composeU1,
+            external: true,
+          },
+          {
+            label: 'Archivo Documentación en Carpeta digital',
+            href: LINKS.legacy.servidorArchivos,
+            external: true,
+          },
+          {
+            label: 'Diligencie número de solicitud telefónica · Nuevo',
+            href: LINKS.sheets.telefonicas.consulteTelefonica,
+            external: true,
+          },
+        ]}
+      />
+    </div>
+
+    <div class="flex flex-col gap-5">
+      <MediaImage
+        src="/assets/images/calidad/procesamiento/profesional.webp"
+        alt="Profesional — solicitudes activas"
+        aspect="4/3"
+      />
+      <Button href={LINKS.sheets.telefonicas.consulteActivas} external>
+        Consulte solicitudes activas
+      </Button>
+      <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+        Crear órdenes solicitadas profesional
+      </h3>
+      <NumberedActionList
+        actions={[
+          {
+            label: 'Ingreso Gabriela Crear',
+            href: LINKS.gabriela.login,
+            external: true,
+          },
+          {
+            label: 'Crea Carpeta digital en servidor (Local)',
+            href: LINKS.legacy.servidorArchivos,
+            external: true,
+          },
+          {
+            label: 'Formulario Crear Orden de Servicio',
+            href: LINKS.forms.crearOrdenServicio,
+            external: true,
+          },
+          {
+            label: 'Correo confirmación de orden al usuario',
+            href: LINKS.mail.composeU1,
+            external: true,
+          },
+          {
+            label: 'Archivo Documentación en Carpeta digital',
+            href: LINKS.legacy.servidorArchivos,
+            external: true,
+          },
+          {
+            label: 'Diligencie número Solicitud Órdenes Generales',
+            href: LINKS.sheets.telefonicas.consulteActivas,
+            external: true,
+          },
+        ]}
+      />
+    </div>
+  </TwoColumn>
+
+  <!-- Visor row -->
+  <SectionHeader tone="ink" title="Visor · Asignación y Tours" />
+  <section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <li>
+        <ModuleCard
+          title="Visor asignación de órdenes"
+          imageSrc="/assets/images/calidad/procesamiento/visor-asignacion.webp"
+          imageAlt="Visor asignación de órdenes"
+          cta={{
+            label: 'Ver Tour',
+            href: LINKS.sheets.asignacionTelGeneral2024,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="Resumen gestión"
+          imageSrc="/assets/images/shared/resumen-gestion.webp"
+          imageAlt="Resumen gestión"
+          cta={{
+            label: 'Resumen gestión',
+            href: LINKS.sheets.resumenGestion,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="Tour semanal SUP"
+          imageSrc="/assets/images/calidad/procesamiento/tour-semanal-sup-preview.webp"
+          imageAlt="Tour semanal supervisor"
+          cta={{
+            label: 'Tour semanal',
+            href: LINKS.sheets.tourSemanalSup,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="Tour semanal gestión"
+          imageSrc="/assets/images/calidad/procesamiento/tour-semanal-gestion.webp"
+          imageAlt="Tour semanal gestión"
+          cta={{
+            label: 'Tour semanal',
+            href: LINKS.sheets.tourSemanal,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============== TURNO 5 · COORDINACION ============== -->
+  <SectionHeader tone="gold" eyebrow="Turno 5" title="Coordinación" />
+  <TwoColumn align="start">
+    <div class="flex flex-col gap-4">
+      <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+        Asignación de turnos día
+      </h3>
+      <div class="aspect-4/3">
+        <SheetsEmbed
+          src={LINKS.sheets.asignacionTurnoCalidadDia.embed}
+          title="Asignación turno calidad día"
+          inline
+        />
+      </div>
+      <Button href={LINKS.sheets.asignacionTurnoCalidadDia.edit} external>
+        Abrir hoja completa
+      </Button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+        Recepción de correspondencia
+      </h3>
+      <MediaImage
+        src="/assets/images/calidad/procesamiento/correspondencia.webp"
+        alt="Recepción de correspondencia"
+        aspect="4/3"
+      />
+      <Button href={LINKS.alfresco} external>Alfresco</Button>
+    </div>
+  </TwoColumn>
+
+  <MediaSection
+    title="Recuperación y prejurídico"
+    imageSrc="/assets/images/calidad/procesamiento/profesional-juridico.webp"
+    imageAlt="Profesional jurídico"
+    ctas={[
+      {
+        label: 'Radicación prejurídico',
+        href: LINKS.sheets.radicacionPrejuridico,
+        external: true,
+      },
+      {
+        label: 'Expedientes',
+        href: LINKS.drive.expedientes,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- APOYO A LOS TURNOS -->
+  <CorridorGrid
+    title="Apoyo a los turnos"
+    corridors={[
+      { number: 1, label: 'Apoyo turno 1', color: 'orange', href: '#' },
+      { number: 2, label: 'Apoyo turno 2', color: 'red', href: '#' },
+      { number: 3, label: 'Apoyo turno 3', color: 'burgundy', href: '#' },
+      { number: 4, label: 'Apoyo turno 4', color: 'red', href: '#' },
+    ]}
+  />
+
+  <!-- CIERRE -->
+  <ActionBand
+    note="Cierre de transacciones pendientes del día (exclusivo líder Calidad)"
+    actions={[
+      {
+        label: 'Reporte de transacciones pendientes',
+        href: LINKS.forms.transaccionesPendientes,
+        external: true,
+      },
+    ]}
+  />
+</PanelLayout>

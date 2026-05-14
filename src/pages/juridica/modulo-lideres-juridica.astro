@@ -1,16 +1,113 @@
 ---
-import UnderConstruction from '@components/common/UnderConstruction.astro';
+import MediaImage from '@components/common/MediaImage.astro';
+import CalificadasImportSection from '@components/sections/CalificadasImportSection.astro';
+import CtaStack from '@components/sections/CtaStack.astro';
+import DriveAccessSection from '@components/sections/DriveAccessSection.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import NumberedActionList from '@components/sections/NumberedActionList.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import VisoresGrid from '@components/sections/VisoresGrid.astro';
+import {
+  HERRAMIENTAS_LIDERES_CTAS,
+  PASO_A_PASO_ORDENES_LIDERES,
+  VISOR_TOURS_LIDERES_CTAS,
+} from '@data/juridica-workflows';
+import { VISORES_TOURS } from '@data/visores-tours';
 import PanelLayout from '@layouts/PanelLayout.astro';
+
+// Visores del grid · ID del catálogo + label de CTA específico de esta página.
+// Imagen / título / href vienen del catálogo central (VISORES_TOURS).
+const visoresLideres = [
+  { ...VISORES_TOURS.ordenesGeneral, ctaLabel: 'Ver tour' },
+  { ...VISORES_TOURS.asignacionTelGeneral, ctaLabel: 'Ver tour' },
+  { ...VISORES_TOURS.tourGabriela, ctaLabel: 'Ver tour' },
+  { ...VISORES_TOURS.tourDependencia, ctaLabel: 'Tour Dependencia' },
+  { ...VISORES_TOURS.tourSemanal, ctaLabel: 'Tour Semanal' },
+  { ...VISORES_TOURS.tourSemanalSup, ctaLabel: 'Ingrese Tour Semanal SUP' },
+];
 ---
 
 <PanelLayout
   slug="juridica"
   title="Módulo de Líderes Jurídica · PANELES-CJI"
-  description="Submódulo de Líderes Jurídica · en construcción."
+  description="Herramientas y procedimientos para líderes del módulo Jurídica."
 >
-  <UnderConstruction
-    panelName="Módulo de Líderes Jurídica"
-    returnHref="/juridica"
-    returnLabel="Volver a Jurídica"
+  <HeroPanel slug="juridica" />
+  <PanelWelcome panelName="Módulo de Líderes Jurídica" />
+
+  <!-- ============== HERO 3-COL: Herramientas | Funcionarios | Visor de Tours ============== -->
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-8 lg:grid-cols-3 lg:items-start lg:gap-10">
+      <!-- COL 1: HERRAMIENTAS LÍDERES -->
+      <CtaStack title="Herramientas Líderes" ctas={HERRAMIENTAS_LIDERES_CTAS} />
+
+      <!-- COL 2: FUNCIONARIOS JURÍDICA -->
+      <div class="flex flex-col gap-4">
+        <MediaImage
+          src="/assets/images/shared/familia.webp"
+          alt="Funcionarios Jurídica"
+          aspect="4/3"
+        />
+        <div class="text-center">
+          <h3
+            class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
+          >
+            Funcionarios Jurídica
+          </h3>
+        </div>
+      </div>
+
+      <!-- COL 3: VISOR DE TOURS -->
+      <CtaStack title="Visor de Tours" ctas={VISOR_TOURS_LIDERES_CTAS} />
+    </div>
+  </section>
+
+  <!-- ============== PASO A PASO · ÓRDENES PROPIAS ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Paso a paso · Gestión de órdenes asignadas propias"
   />
+  <NumberedActionList columns={3} actions={PASO_A_PASO_ORDENES_LIDERES} />
+
+  <!-- ============== PASO A PASO · SUSTANCIADORES Y DEPENDIENTES ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Paso a paso · Gestión de órdenes asignadas a sustanciadores y dependientes"
+  />
+
+  <!-- HERRAMIENTAS DE REVISIÓN -->
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
+      <MediaImage
+        src="/assets/images/juridica/herramientas-revision.webp"
+        alt="Herramientas de revisión"
+        aspect="4/3"
+      />
+      <div class="flex flex-col gap-5">
+        <h2
+          class="font-serif text-3xl leading-tight font-medium text-forest-900 sm:text-4xl"
+        >
+          Herramientas de Revisión
+        </h2>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-fit items-center justify-center bg-forest-900 px-5 py-3 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors hover:bg-forest-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
+        >
+          Calificar Orden de Servicio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ACCESO ALMACENAMIENTO DRIVE ============== -->
+  <DriveAccessSection />
+
+  <!-- ============== IMPORT DE CALIFICADAS ============== -->
+  <CalificadasImportSection />
+
+  <!-- ============== VISORES · TOURS (6 cards) ============== -->
+  <VisoresGrid visores={visoresLideres} />
 </PanelLayout>

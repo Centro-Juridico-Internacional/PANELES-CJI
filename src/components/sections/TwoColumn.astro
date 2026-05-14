@@ -18,13 +18,9 @@ const gapClasses: Record<NonNullable<Props['gap']>, string> = {
 };
 ---
 
-<section class="mx-auto py-10 px-4 max-w-6xl sm:px-6 sm:py-12">
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
   <div
-    class:list={[
-      'grid md:grid-cols-2',
-      gapClasses[gap],
-      alignClasses[align],
-    ]}
+    class:list={['grid md:grid-cols-2', gapClasses[gap], alignClasses[align]]}
   >
     <slot />
   </div>

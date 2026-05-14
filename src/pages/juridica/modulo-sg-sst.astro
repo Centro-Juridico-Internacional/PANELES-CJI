@@ -1,16 +1,161 @@
 ---
-import UnderConstruction from '@components/common/UnderConstruction.astro';
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
+import CalificadasImportSection from '@components/sections/CalificadasImportSection.astro';
+import DriveAccessSection from '@components/sections/DriveAccessSection.astro';
+import HeroPanel from '@components/sections/HeroPanel.astro';
+import MediaButton from '@components/sections/MediaButton.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import { LINKS } from '@data/external-links';
 import PanelLayout from '@layouts/PanelLayout.astro';
+
+const APLICA_SG_SST_ITEMS = [
+  'Solicitud de documentos',
+  'Toma de muestras',
+  'Atención de Auditorías',
+  'Informes de auditoría.',
+];
 ---
 
 <PanelLayout
   slug="juridica"
   title="Módulo SG-SST · PANELES-CJI"
-  description="Submódulo SG-SST · en construcción."
+  description="Procedimientos operativos del módulo SG-SST."
 >
-  <UnderConstruction
-    panelName="Módulo SG-SST"
-    returnHref="/juridica"
-    returnLabel="Volver a Jurídica"
+  <HeroPanel slug="juridica" />
+  <PanelWelcome panelName="Procesamiento SG-SST" />
+
+  <!-- ============== TOURS DE INICIO ============== -->
+  <section class="mx-auto max-w-6xl px-6 py-8 sm:py-10">
+    <div class="flex flex-col gap-3">
+      {/* TODO: URL real "Tour SG-SST". */}
+      <Button
+        href="https://docs.google.com/spreadsheets/d/1MwEmPa5TPLgKk5va-H6_4-sBablkpXpvbO0PJQiiCLw/edit#gid=942319925"
+        variant="outlined"
+        size="lg"
+        block
+        external
+      >
+        Tour SG-SST
+      </Button>
+      {/* TODO: URL real "Tour de Gestión Comercial SGSST". */}
+      <Button
+        href="https://gabriela.centrojuridicointernacional.co:41270/AuditoriaCJI/TourComercial.aspx"
+        variant="outlined"
+        size="lg"
+        block
+        external
+      >
+        Tour de Gestión Comercial SGSST
+      </Button>
+    </div>
+  </section>
+
+  <!-- ============== REPORTE DE ATENCIÓN ============== -->
+  <section class="bg-forest-900">
+    <div class="mx-auto max-w-6xl px-6 py-6 sm:py-8">
+      {/* TODO: URL real del "Reporte de atención usuario SG-SST". */}
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLScDDZOux6MK6oxd3a5OBhjD2MHFZrt7-FnF2z7DkZcoPuC75w/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-full items-center justify-center bg-cream-50 px-5 py-4 text-xs font-medium tracking-[0.18em] text-forest-800 uppercase transition-colors hover:bg-cream-100 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
+      >
+        Reporte de atención usuario SG-SST
+      </a>
+    </div>
+  </section>
+
+  <!-- ============== TURNO 1 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 1"
+    title="Creación de órdenes de servicio asignada personal SG-SST"
   />
+
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 md:items-start">
+      <!-- COL 1: Ingreso Gabriela Crear -->
+      <div class="flex flex-col gap-5">
+        <MediaImage
+          src="/assets/images/shared/tour-gabriela.webp"
+          alt="Vista de Gabriela · Tour de creación"
+          aspect="4/3"
+        />
+        <Button href={LINKS.gabriela.login} size="lg" block external>
+          Ingreso Gabriela Crear
+        </Button>
+      </div>
+
+      <!-- COL 2: Creador Órdenes Tour + lista de aplicación -->
+      <div class="flex flex-col gap-5">
+        <MediaImage
+          src="/assets/images/juridica/auditor.webp"
+          alt="Auditor profesional SG-SST"
+          aspect="4/3"
+        />
+        <div>
+          <p class="text-sm font-medium text-forest-900">
+            Aplica para Asignar órdenes a un Auditor para:
+          </p>
+          <ol
+            class="mt-2 list-decimal pl-5 text-sm leading-relaxed text-forest-800/85 marker:font-semibold marker:text-forest-900"
+          >
+            {APLICA_SG_SST_ITEMS.map((item) => <li>{item}</li>)}
+          </ol>
+        </div>
+        <Button href={LINKS.forms.crearOrdenServicio} size="lg" block external>
+          Creador Órdenes Tour
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ACCESO ALMACENAMIENTO DRIVE ============== -->
+  <DriveAccessSection />
+
+  <!-- ============== TOUR SEMANAL SUP ============== -->
+  <SectionHeader tone="forest-deep" title="Tour semanal Sup" />
+  <MediaButton
+    imageSrc="/assets/images/shared/tour-semanal-preview.webp"
+    imageAlt="Tour semanal sup · preview"
+    ctaHref={LINKS.sheets.tourSemanalSup}
+    ctaLabel="Tour Semanal Sup"
+    ctaExternal
+  />
+
+  <!-- ============== IMPORT DE CALIFICADAS ============== -->
+  <CalificadasImportSection showNote={false} showExtractosCta={false} />
+
+  <!-- ============== TURNO 2 ============== -->
+  <SectionHeader
+    tone="gold"
+    eyebrow="Turno 2"
+    title="Calificación de órdenes de servicio"
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
+    <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
+      <Button href={LINKS.gabriela.calificar} size="lg" block external>
+        Ingresa Gabriela Calificar
+      </Button>
+      {/* TODO: URL real para "Calificación Órdenes Tour" — placeholder. */}
+      <Button
+        href="https://docs.google.com/forms/d/e/1FAIpQLSchCvVZFiJkipypVm-BykBQDslrPpMApVpPhpW5V6-vML61bg/viewform"
+        size="lg"
+        block
+        external
+      >
+        Calificación Órdenes Tour
+      </Button>
+    </div>
+
+    <p
+      class="mt-6 text-center text-sm leading-relaxed font-semibold text-red-700"
+    >
+      Califica únicamente órdenes propias u órdenes de funcionarios que se le
+      hubieran asignado como líder de auditorías.
+    </p>
+  </section>
 </PanelLayout>

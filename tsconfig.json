@@ -9,8 +9,7 @@
       "@lib/*": ["src/lib/*"],
       "@utils/*": ["src/utils/*"],
       "@styles/*": ["src/styles/*"],
-      "@data/*": ["src/data/*"],
-      "@assets/*": ["src/assets/*"]
+      "@data/*": ["src/data/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],

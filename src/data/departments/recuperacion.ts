@@ -6,5 +6,5 @@ export const recuperacion: Department = {
   description: 'Gestión y seguimiento de procesos de recuperación.',
   accent: 'emerald',
   status: 'active',
-  // staffPhoto: '/staff/recuperacion.jpg',
+  staffPhoto: '/assets/images/shared/familia.webp',
 };

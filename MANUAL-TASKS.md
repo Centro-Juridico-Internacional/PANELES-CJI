@@ -1,24 +1,20 @@
 # Tareas manuales pendientes
 
-Lista de acciones que requieren intervención manual del administrador para
-completar la configuración del proyecto. Marca con `[x]` al completar.
+Acciones que requieren intervención manual del administrador (URLs reales,
+paneles en construcción, mejoras opcionales). Marca con `[x]` al completar.
 
 ---
 
 ## 1. Firebase Console
 
 ### Authentication
-- [ ] **Habilitar Google Sign-in**
-  - Console → Authentication → Sign-in method → Google → Enable
-  - Configurar email de soporte (típicamente `desarrollo1@centrojuridicointernacional.com`)
-- [ ] **Verificar dominios autorizados**
-  - Console → Authentication → Settings → Authorized domains
-  - Asegurar que `panales-cji.web.app` y `panales-cji.firebaseapp.com` están listados
-  - Añadir cualquier dominio personalizado adicional
+
+- [ ] **Habilitar Google Sign-in** (Console → Authentication → Sign-in method → Google → Enable; email de soporte `desarrollo1@centrojuridicointernacional.com`).
+- [ ] **Verificar dominios autorizados** (Console → Authentication → Settings → Authorized domains; agregar `panales-cji.web.app`, `panales-cji.firebaseapp.com` y dominios personalizados).
 
 ### Firestore
-- [ ] (Ya hecho) DB Firestore creada en `nam5 (United States)`
-- [ ] (Ya hecho) Reglas de seguridad desplegadas con `firebase deploy --only firestore:rules`
+
+- DB en `nam5 (United States)` ya creada · reglas desplegadas con `firebase deploy --only firestore:rules`.
 
 ---
 
@@ -27,195 +23,100 @@ completar la configuración del proyecto. Marca con `[x]` al completar.
 El panel Cartera está restringido. Los emails autorizados se gestionan desde
 `/admin` (solo `desarrollo1@centrojuridicointernacional.com` puede hacerlo).
 
-**Pasos:**
-1. Iniciar sesión en https://panales-cji.web.app/login con `desarrollo1@centrojuridicointernacional.com`
-2. Click en "Admin" en el header (visible solo para super-admin)
-3. Sección **Allowlist · Panel Cartera**
-4. Añadir cada email autorizado y click "Añadir"
+1. Iniciar sesión en https://panales-cji.web.app/login.
+2. Click en "Admin" en el header.
+3. Sección **Allowlist · Panel Cartera** → añadir emails.
 
-- [ ] Añadir lista inicial de emails autorizados al panel Cartera
+- [ ] Añadir lista inicial de emails autorizados al panel Cartera.
 
 ---
 
-## 3. URLs reales · botones placeholder
+## 3. URLs pendientes
 
-Todos los botones tienen `href="#"` por ahora. Reemplazar con URLs reales.
+Las URLs externas están centralizadas en `src/data/external-links.ts`. Estas
+siguen con `'#'` o placeholder:
 
-### `src/pages/recuperacion/index.astro`
-- [ ] **Solicitud OS Telefónicas** → URL del formulario
-- [ ] **Solicitud OS GENERAL** → URL del formulario
-- [ ] **Calificar Órdenes (exclusivo líder)** → URL
-- [ ] **Acceso Órdenes de Servicio Drive** → URL Drive
-- [ ] **Órdenes de servicio · Buscar** → URL
-- [ ] **Descargar liquidador Centro** → URL del archivo
-- [ ] **Ingresar al Tour** (Tour semanal) → URL
-- [ ] **5 cards LogoCardsGrid** (Go Ely, Sistema, Liquidador Pagos, Drive, Alfresco) → URLs respectivas
-- [ ] **Ingresar** (Tour gestión Frederick) → URL
-- [ ] **SheetsEmbed src** → URL del Sheets V.TOUR RECUPERACIÓN 2024 publicado
-  - Línea ~85: reemplazar `https://docs.google.com/spreadsheets/d/PLACEHOLDER/...` por la URL real
-
-### `src/pages/calidad/index.astro`
-- [ ] **INGRESAR MÓDULO** (Módulo Calidad) → URL
-
-### `src/pages/coordinacion-operativa/index.astro`
-- [ ] **INGRESAR MÓDULO** (Módulo Coordinación) → URL
-- [ ] **INGRESAR MÓDULO** (Módulo Coordinación Operativa) → URL
-
-### `src/pages/juridica/index.astro`
-- Los 4 submódulos llevan a subpáginas internas (`/juridica/modulo-juridica`, etc.). No tienen URL externa.
-
-### `src/data/quick-links.ts` (footer global compartido)
-- [ ] **Portafolio** → URL
-- [ ] **Página Comercial** → URL
-- [ ] **Página Seminarios** → URL
-- [ ] **Noticias Jurídicas** → URL
-- [ ] **Revista** → URL
-- [ ] **Podcast** → URL
+- [ ] `LINKS.alfresco`... pendiente revisar contenido completo de external-links después de iteraciones.
+- [ ] En `src/data/juridica-workflows.ts`:
+  - `HERRAMIENTAS_LIDERES_CTAS` · "Solicitud de Registro Términos" (línea 49) — `'#'`.
+  - `HERRAMIENTAS_LIDERES_CTAS` · "Calificar Orden de Servicio" (línea 50) — `'#'`.
+  - `PASO_A_PASO_ORDENES_LIDERES` · "Formulario Calificar Orden" (línea 95) — `'#'`.
+- [ ] En `src/pages/coordinacion-operativa/procesamiento.astro` (~línea 110) — "Tour Órdenes Telefónicas" usa el mismo href que "Control Creación Telefónicas" (placeholder con TODO).
 
 ---
 
 ## 4. Sheets / Slides · publicar para embeds
 
 Los iframes de Google solo cargan contenido **publicado en la web**, no basta
-con "compartido con dominio".
+con "compartido con dominio". Para cada Sheet/Slide:
 
-### Para cada Sheet o Slides:
-1. Abrir el archivo en Google Drive
-2. Archivo → Compartir → **Publicar en la web**
-3. En el modal: seleccionar la hoja/slide, formato "Página web", click "Publicar"
-4. Confirmar
-5. Copiar la URL de embed (la que termina en `pubhtml?widget=true&headers=false` para Sheets, o el iframe completo para Slides)
-6. Pegarla en el archivo correspondiente
+1. Abrir en Drive → Archivo → Compartir → **Publicar en la web**.
+2. Modal: hoja completa, formato "Página web", click **Publicar**.
+3. Copiar la URL de embed.
+4. Actualizar en `src/data/external-links.ts`.
 
-- [ ] **V.TOUR RECUPERACIÓN 2024** (Sheets) → publicar y pegar URL en `src/pages/recuperacion/index.astro`
-- [ ] **Video recepción insignias** (Slides, ID `1bNoLibbDHDvrtLGUp2KXUF4EJ9VoMsLIn4BAMShOrXI`) → verificar publicado
-  - Usado en Calidad, Coordinación Operativa, Jurídica
-  - Si cambias el ID, actualizar `src/data/shared-embeds.ts`
+- [ ] Verificar que todos los Sheets de `LINKS.sheets.*` estén publicados (V.TOUR RECUPERACIÓN, Tour Semanal, Asignación Turno Calidad Día, Import de Calificadas, etc.).
+- [ ] Verificar que la presentación de Slides "Video recepción insignias"
+      (ID `1bNoLibbDHDvrtLGUp2KXUF4EJ9VoMsLIn4BAMShOrXI` definido en
+      `VideoRecepcionSection.astro`) esté publicada.
 
 ---
 
-## 5. Imágenes
+## 5. Imágenes pendientes
 
-Actualmente todos los placeholders muestran texto descriptivo. Reemplazar con
-imágenes reales subiéndolas a `public/` y pasándolas como prop.
+Todas las imágenes activas ya son WebP en `public/assets/images/{slug}/`. Faltan:
 
-### Foto del staff (hero compartido)
-- [ ] Subir `public/staff.jpg` (foto del equipo)
-- [ ] En cada `pages/{panel}/index.astro` activo, pasar como prop al `<HeroPanel>`:
-  ```astro
-  <HeroPanel slug="recuperacion" staffPhoto="/staff.jpg" />
-  ```
-
-### Logo CJI real
-El componente `<CjiLogo>` actualmente muestra el texto "CJI" estilizado. Para
-usar el logo oficial:
-- [ ] Subir `public/cji-logo.png` (o `.svg`)
-- [ ] Editar `src/components/common/CjiLogo.astro` para reemplazar el `<div>` con un `<img src="/cji-logo.png" alt="..." />`
-
-### Imágenes de secciones · Recuperación
-- [ ] Phone (Módulo solicitud órdenes) → `public/recuperacion/phone.jpg`
-- [ ] Drive (Acceso almacenamiento) → `public/recuperacion/drive.jpg`
-- [ ] Hoja liquidador → `public/recuperacion/liquidador.jpg`
-- [ ] Tour semanal → `public/recuperacion/tour-semanal.jpg`
-- [ ] Tour Frederick → `public/recuperacion/tour-frederick.jpg`
-- [ ] Logos LogoCardsGrid (5): Go Ely, Sistema, Liquidador, Drive, Alfresco
-- [ ] Pasar cada path como prop `imageSrc` al componente correspondiente
-
-### Imágenes · Calidad
-- [ ] Foto módulo Calidad → `public/calidad/modulo.jpg`
-
-### Imágenes · Coordinación Operativa
-- [ ] Trayectoria infografía → `public/coordinacion/trayectoria.jpg`
-- [ ] Foto módulo Coordinación → `public/coordinacion/modulo.jpg`
-- [ ] Foto módulo Coordinación Operativa → `public/coordinacion/modulo-operativa.jpg`
-
-### Imágenes · Jurídica
-- [ ] Infografía +1200 clientes → `public/juridica/clientes.jpg`
-- [ ] 4 imágenes para cards de submódulos (Jurídica, Líderes, Auditoría, SG-SST)
-
-### Imagen background hero (opcional, por panel)
-Cada panel tenía una imagen de fondo distinta (Recuperación = edificios oscuros,
-Calidad = nubes, etc.). Si quieres replicarlas:
-- [ ] Subir `public/heroes/{slug}.jpg` por cada panel
-- [ ] Extender `<HeroPanel>` para aceptar `backgroundImage` prop (actualmente no soportado)
+- [ ] Subir foto propia de Coord. Operativa a `public/staff/coordinacion-operativa.webp` y actualizar `staffPhoto` en `src/data/departments/coordinacion-operativa.ts` (actualmente reutiliza `calidad.webp`).
 
 ---
 
-## 6. Submódulos · Jurídica
+## 6. Paneles "En construcción"
 
-Las 4 subpáginas están como "En construcción". Cuando se llenen:
-
-- [ ] `src/pages/juridica/modulo-juridica.astro`
-- [ ] `src/pages/juridica/modulo-lideres-juridica.astro`
-- [ ] `src/pages/juridica/modulo-auditoria.astro`
-- [ ] `src/pages/juridica/modulo-sg-sst.astro`
-
-Cada uno: reemplazar `<UnderConstruction>` por las secciones reales (usar los
-componentes en `src/components/sections/`).
-
----
-
-## 7. Paneles "En construcción"
-
-Las 4 páginas pendientes:
+Estos paneles muestran solo el `HeroPanel` sin contenido operativo todavía:
 
 - [ ] `src/pages/comercial/index.astro`
 - [ ] `src/pages/desarrollos/index.astro`
 - [ ] `src/pages/rrhh/index.astro`
-- [ ] `src/pages/cartera/index.astro` (con AllowlistGate ya activo)
+- [ ] `src/pages/cartera/index.astro` (con `AllowlistGate` ya activo vía `access: 'allowlist'` en el dataset)
 
-Para activar un panel:
-1. Cambiar `status: 'under_construction'` → `status: 'active'` en su archivo de data (`src/data/departments/{slug}.ts`)
-2. Reemplazar contenido de `pages/{slug}/index.astro` con secciones reales
+Para activar uno:
 
----
-
-## 8. Backups · Firestore
-
-Spark plan no soporta backups programados. Cuando pases a Blaze:
-
-- [ ] Console → Firestore Database → tab **Copias de seguridad** → **Crear programación**
-  - Frecuencia: Semanal
-  - Día: Domingo (recomendado)
-  - Retención: 4 semanas
-
-Mientras tanto, **export manual** ocasional:
-- Console → Firestore → tab **Importar/Exportar** → **Exportar**
+1. Cambiar `status: 'under_construction'` → `status: 'active'` en `src/data/departments/{slug}.ts`.
+2. Reemplazar el contenido de `pages/{slug}/index.astro` con secciones reales (usar los componentes de `src/components/sections/`).
 
 ---
 
-## 9. Mejoras futuras (opcionales)
+## 7. Backups · Firestore
 
-- [ ] **CSP estricto** en `firebase.json` (requiere afinar para no romper popup OAuth de Google)
-- [ ] **Multilenguaje** (las flags Colombia/USA en originales sugerían contenido bilingüe)
-- [ ] **Audit log** de allowlist (registrar cada add/remove en colección `auditLog`)
-- [ ] **MFA** obligatorio para super-admin (Firebase Auth lo soporta con TOTP)
-- [ ] **Múltiples super-admins** (extender el array `SUPER_ADMIN_EMAILS` en `src/lib/domain/access.ts`, o migrar a colección Firestore)
-- [ ] **Idle timeout**: cerrar sesión tras N minutos de inactividad
-- [ ] **Migrar resources a Firestore** (F3): permitir editar contenido de paneles desde la UI sin redeploy
-- [ ] **Logo CJI oficial** reemplazando el `<CjiLogo>` actual
-- [ ] **Foto staff real**
+Spark plan no soporta backups programados. Si pasas a Blaze:
+
+- [ ] Console → Firestore → **Copias de seguridad** → Crear programación (Semanal · Domingo · retención 4 semanas).
+
+Mientras tanto, **export manual** ocasional: Console → Firestore → Importar/Exportar → Exportar.
 
 ---
 
-## 10. Comandos útiles
+## 8. Mejoras futuras (opcionales)
+
+- [ ] **CSP estricto** en `firebase.json` (afinar para no romper popup OAuth de Google).
+- [ ] **Multilenguaje** (las banderas Colombia/USA del original sugerían contenido bilingüe).
+- [ ] **Audit log** de allowlist (registrar add/remove en colección `auditLog`).
+- [ ] **MFA** obligatorio para super-admin (Firebase Auth TOTP).
+- [ ] **Múltiples super-admins** (extender `SUPER_ADMIN_EMAILS` en `src/lib/domain/access.ts` o migrar a colección Firestore).
+- [ ] **Idle timeout** (cerrar sesión tras N minutos inactividad).
+- [ ] **Migrar resources a Firestore** (editar contenido de paneles desde UI sin redeploy).
+
+---
+
+## 9. Comandos útiles
 
 ```bash
-# Desarrollo local
-npm run dev               # http://localhost:4321
-
-# Build
+# Desarrollo
+npm run dev                # http://localhost:4321
 npm run build
+npm run format             # aplicar Prettier
+npm run format:check       # verificar formato
 
-# Deploy completo (hosting + reglas Firestore)
+# Deploy (solo cuando se autoriza explícitamente)
 npx firebase deploy --only hosting,firestore:rules --project panales-cji
-
-# Solo hosting
-npx firebase deploy --only hosting --project panales-cji
-
-# Solo reglas Firestore
-npx firebase deploy --only firestore:rules --project panales-cji
-
-# Ver logs de Hosting
-npx firebase hosting:channel:list --project panales-cji
 ```

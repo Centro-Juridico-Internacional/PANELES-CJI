@@ -6,12 +6,7 @@ interface Props {
   delayMs?: number;
 }
 
-const {
-  presentationId,
-  title,
-  startSlide,
-  delayMs = 3000,
-} = Astro.props;
+const { presentationId, title, startSlide, delayMs = 3000 } = Astro.props;
 
 const params = new URLSearchParams({
   start: 'false',
@@ -23,12 +18,12 @@ if (startSlide) params.set('slide', startSlide);
 const src = `https://docs.google.com/presentation/d/${presentationId}/embed?${params.toString()}`;
 ---
 
-<div class="aspect-video overflow-hidden bg-slate-100 rounded-lg shadow-sm">
+<div class="aspect-video overflow-hidden rounded-lg bg-slate-100 shadow-sm">
   <iframe
     src={src}
     title={title}
     frameborder="0"
     allowfullscreen
     loading="lazy"
-    class="w-full h-full"></iframe>
+    class="h-full w-full"></iframe>
 </div>
