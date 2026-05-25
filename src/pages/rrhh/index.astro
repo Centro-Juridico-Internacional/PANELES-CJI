@@ -1,8 +1,140 @@
 ---
+import CjiLogo from '@components/common/CjiLogo.astro';
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
 import HeroPanel from '@components/sections/HeroPanel.astro';
+import MediaSection from '@components/sections/MediaSection.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import SubmoduleGrid from '@components/sections/SubmoduleGrid.astro';
+import VideoRecepcionSection from '@components/sections/VideoRecepcionSection.astro';
+import { getDepartmentBySlug } from '@data/departments';
+import { LINKS } from '@data/external-links';
 import PanelLayout from '@layouts/PanelLayout.astro';
+
+const juridica = getDepartmentBySlug('juridica');
+const modulos = juridica?.submodules ?? [];
+
+const RETARDOS_INCLUYE = [
+  'Jurídica',
+  'Calidad',
+  'SG-SST',
+  'Recuperación',
+  'Auditoría',
+];
 ---
 
 <PanelLayout slug="rrhh">
-  <HeroPanel slug="rrhh" />
+  <HeroPanel slug="rrhh" portafolioHref={LINKS.cji.portafolio2} />
+  <PanelWelcome panelName="Personal" />
+
+  <VideoRecepcionSection>
+    <div class="grid place-items-center">
+      <CjiLogo size="xl" />
+    </div>
+  </VideoRecepcionSection>
+
+  <!-- ============== REPORTE LLEGADAS TARDE ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Reportes personal · Jurídica, Auditoría, Recuperación, Calidad, SG-SST"
+  />
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
+      <!-- COL 1: imagen + botón + lista de áreas -->
+      <div class="flex flex-col gap-5">
+        <MediaImage
+          src="/assets/images/rrhh/reporte-retardos.webp"
+          alt="Reporte de llegadas tarde"
+          aspect="4/3"
+        />
+        <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+          Reporte llegadas tarde funcionarios
+        </h3>
+        <Button href={LINKS.forms.rrhhReporteRetardos} size="lg" block external>
+          Ingresar reporte
+        </Button>
+        <div>
+          <p
+            class="text-xs font-semibold tracking-[0.2em] text-forest-700 uppercase"
+          >
+            Incluye
+          </p>
+          <ul
+            class="mt-2 list-disc pl-5 text-sm leading-relaxed text-forest-800/85"
+          >
+            {RETARDOS_INCLUYE.map((area) => <li>{area}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <!-- COL 2: reporte diario de retardos (embed) -->
+      <div class="h-140 sm:h-160">
+        <SheetsEmbed
+          src={LINKS.sheets.rrhhRetardosDiarios}
+          title="Reporte diario de retardos"
+          inline
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PERMISOS Y LICENCIAS ============== -->
+  <MediaSection
+    title="Reporte de permisos y licencias personales"
+    imageSrc="/assets/images/rrhh/permisos-licencias.webp"
+    imageAlt="Reporte de permisos y licencias"
+    ctas={[
+      {
+        label: 'Ingresar reporte',
+        href: LINKS.forms.rrhhPermisosLicencias,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== LICENCIAS MÉDICAS ============== -->
+  <MediaSection
+    title="Reporte licencias médicas Jurídica"
+    imageSrc="/assets/images/rrhh/licencias-medicas.webp"
+    imageAlt="Reporte de licencias médicas"
+    ctas={[
+      {
+        label: 'Ingresar reporte',
+        href: LINKS.forms.rrhhLicenciasMedicas,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== CARTELERA ELECTRÓNICA ============== -->
+  <SectionHeader tone="forest-deep" title="Reportes cartelera electrónica" />
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
+      <MediaImage
+        src="/assets/images/rrhh/cartelera-electronica.webp"
+        alt="Cartelera electrónica · oficinas a nivel nacional"
+        aspect="16/9"
+      />
+      <div class="flex flex-col gap-5">
+        <Button
+          href={LINKS.external.carteleraElectronicaEdit}
+          size="lg"
+          block
+          external
+        >
+          Modifique aquí
+        </Button>
+        <p class="text-sm leading-relaxed text-forest-800/85">
+          <span class="font-semibold text-red-700">Atención:</span> este vínculo lo
+          dirige al archivo de la presentación donde usted puede modificar el contenido
+          de la cartelera publicada en las oficinas a nivel nacional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== MÓDULOS (reutilizan submódulos de Jurídica) ============== -->
+  <SubmoduleGrid panelSlug="juridica" submodules={modulos} />
 </PanelLayout>

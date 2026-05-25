@@ -21,7 +21,7 @@ const { panelSlug, submodules } = Astro.props;
         <li>
           <a
             href={`/${panelSlug}/${submodule.slug}`}
-            class="group flex flex-col gap-4 focus-visible:outline-none"
+            class="group flex h-full flex-col gap-4 focus-visible:outline-none"
           >
             <div class="aspect-square overflow-hidden border border-cream-200 bg-cream-100 transition-all group-hover:border-gold-500/60 group-hover:shadow-[0_8px_24px_rgba(15,42,31,0.08)]">
               {submodule.image ? (
@@ -40,11 +40,11 @@ const { panelSlug, submodules } = Astro.props;
                 </div>
               )}
             </div>
-            <div class="flex flex-col gap-3">
+            <div class="flex flex-1 flex-col gap-3">
               <h3 class="text-center font-serif text-xl font-medium text-forest-900 sm:text-2xl">
                 {submodule.name}
               </h3>
-              <span class="inline-flex items-center justify-center bg-forest-900 px-4 py-2.5 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors group-hover:bg-forest-800">
+              <span class="mt-auto inline-flex items-center justify-center bg-forest-900 px-4 py-2.5 text-xs font-medium tracking-[0.18em] text-cream-50 uppercase transition-colors group-hover:bg-forest-800">
                 Ingresar módulo
               </span>
             </div>

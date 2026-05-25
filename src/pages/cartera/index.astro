@@ -1,8 +1,399 @@
 ---
+import MediaImage from '@components/common/MediaImage.astro';
+import Button from '@components/ui/Button.astro';
 import HeroPanel from '@components/sections/HeroPanel.astro';
+import MediaSection from '@components/sections/MediaSection.astro';
+import ModuleCard from '@components/sections/ModuleCard.astro';
+import PanelWelcome from '@components/sections/PanelWelcome.astro';
+import SectionHeader from '@components/sections/SectionHeader.astro';
+import SheetsEmbed from '@components/sections/SheetsEmbed.astro';
+import { LINKS } from '@data/external-links';
 import PanelLayout from '@layouts/PanelLayout.astro';
+
+const NOVEDADES_INTERNAS = [
+  'Venta Nueva',
+  'Reasignación Interna a otro Gestor',
+  'Suspensión Cobro',
+  'Recuperación (Traslado de la Cartera a Recuperación)',
+  'Retiro Definitivo Cliente',
+];
+
+const NOVEDADES_EXTERNAS = [
+  'P.Q.R.S. Servicio',
+  'P.Q.R.S. No prórroga',
+  'P.Q.R.S. Terminación Anticipada',
+];
+
+const NOTAS_CAMPANA = [
+  'Las estadísticas se calculan con el registro de la campaña de Lunes a Viernes en el horario de 8:00 am a 12:00 pm y de 2:00 pm a 5:00 pm. No calcula tiempos fuera de horario, o fines de semana.',
+  'En caso de que el Usuario responda que No quiere registrarse a la campaña, le agradecemos diligencie la novedad en el módulo de novedades e informe a PQR respectivo.',
+];
 ---
 
 <PanelLayout slug="cartera">
-  <HeroPanel slug="cartera" />
+  <HeroPanel slug="cartera" portafolioHref={LINKS.cji.portafolio2} />
+  <PanelWelcome panelName="Cartera" />
+
+  <!-- ============== HERRAMIENTAS ============== -->
+  <SectionHeader tone="forest-deep" title="Herramientas" />
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
+      <MediaImage
+        src="/assets/images/cartera/herramientas.webp"
+        alt="Reporte de inventario · Cartera"
+        aspect="16/9"
+      />
+
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-4">
+          <h3
+            class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
+          >
+            Reporte inventario mes
+          </h3>
+          <Button
+            href={LINKS.forms.carteraInventarioPorTarjeta}
+            size="lg"
+            block
+            external
+          >
+            Registre inventario por tarjeta
+          </Button>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <h3
+            class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
+          >
+            Reportes diarios
+          </h3>
+          <Button
+            href={LINKS.forms.carteraIngresoNormal}
+            size="lg"
+            block
+            external
+          >
+            Reporte Ingreso Cartera Normal
+          </Button>
+          <Button
+            href={LINKS.forms.carteraIngresoAnualSemestral}
+            size="lg"
+            block
+            external
+          >
+            Reporte Ingreso Cartera Anual Semestral
+          </Button>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <h3
+            class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl"
+          >
+            Reporte de novedades
+          </h3>
+          <Button href="#novedades" size="lg" block>
+            Reporte de novedades
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== REPORTE DE NOVEDADES ============== -->
+  <SectionHeader tone="ink" title="Reporte de novedades" />
+  <section
+    id="novedades"
+    class="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 sm:py-16"
+  >
+    <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
+      <!-- COL 1: imagen + botón + lista de novedades -->
+      <div class="flex flex-col gap-5">
+        <MediaImage
+          src="/assets/images/cartera/novedades-calendar.webp"
+          alt="Reporte de novedades"
+          aspect="16/9"
+        />
+        <Button href={LINKS.forms.carteraNovedades} size="lg" block external>
+          Reporte de novedades
+        </Button>
+
+        <p class="text-sm leading-relaxed text-forest-800/85">
+          Registro de novedades de Cartera en el cual podrá registrar los
+          siguientes temas:
+        </p>
+
+        <div>
+          <p
+            class="text-xs font-semibold tracking-[0.2em] text-blue-700 uppercase"
+          >
+            Novedades Internas
+          </p>
+          <ul
+            class="mt-2 list-disc pl-5 text-sm leading-relaxed text-forest-800/85"
+          >
+            {NOVEDADES_INTERNAS.map((n) => <li>{n}</li>)}
+          </ul>
+        </div>
+
+        <div>
+          <p
+            class="text-xs font-semibold tracking-[0.2em] text-red-700 uppercase"
+          >
+            Novedades Externas Prioritarias
+          </p>
+          <ul
+            class="mt-2 list-disc pl-5 text-sm leading-relaxed text-forest-800/85"
+          >
+            {NOVEDADES_EXTERNAS.map((n) => <li>{n}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <!-- COL 2: Buscar en Relación de Cartera (iframe) -->
+      <div class="flex flex-col gap-4">
+        <h3 class="font-serif text-2xl font-medium text-forest-900 sm:text-3xl">
+          🔎 Buscar en Relación de Cartera
+        </h3>
+        <SheetsEmbed
+          src={LINKS.appsScript.carteraBuscarRelacion}
+          title="Buscar en Relación de Cartera"
+          height={460}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CAMPAÑA ABRIL MAYO #1 ============== -->
+  <SectionHeader tone="gold" eyebrow="Campaña #1" title="Campaña Abril Mayo" />
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
+      <MediaImage
+        src="/assets/images/cartera/campana-poster.webp"
+        alt="Seminario certificado para empresas"
+        aspect="16/9"
+      />
+
+      <div class="flex flex-col gap-5">
+        <h2
+          class="font-serif text-3xl leading-tight font-medium text-forest-900 sm:text-4xl"
+        >
+          Registro Afiliados
+        </h2>
+        <p
+          class="text-center text-base leading-relaxed font-semibold text-red-700 sm:text-lg"
+        >
+          Ingrese el resultado del contacto
+        </p>
+        <Button
+          href={LINKS.forms.carteraRegistroCampana}
+          size="lg"
+          block
+          external
+        >
+          Registro Campaña
+        </Button>
+
+        <div>
+          <p
+            class="text-xs font-semibold tracking-[0.2em] text-red-700 uppercase"
+          >
+            Notas importantes
+          </p>
+          <ol
+            class="mt-2 list-decimal pl-5 text-sm leading-relaxed text-forest-800/85 marker:font-semibold marker:text-forest-900"
+          >
+            {NOTAS_CAMPANA.map((n) => <li>{n}</li>)}
+          </ol>
+        </div>
+
+        <p class="text-sm leading-relaxed text-forest-800/85">
+          Ingrese módulo novedades aquí:{' '}
+          <a
+            href={LINKS.forms.carteraNovedades}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium break-all text-forest-800 underline decoration-gold-500/60 underline-offset-2 hover:text-forest-900 hover:decoration-gold-500"
+          >
+            Formulario de Novedades
+          </a>
+        </p>
+
+        <p class="text-sm leading-relaxed text-forest-800/85 italic">
+          Su trabajo y compromiso son muy valiosos para la entidad y nuestra
+          familia Centro Jurídico Internacional. Agradecemos su compromiso.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== DASHBOARD CAMPAÑA LACTANCIA Y MATERNAS ============== -->
+  <SectionHeader
+    tone="forest-deep"
+    title="Campaña Lactancia y Maternas · Dashboard"
+  />
+  <SheetsEmbed
+    src={LINKS.appsScript.carteraLactanciaDashboard}
+    title="Campaña Lactancia y Maternas · acumulado mes actual"
+    height={1100}
+  />
+  <SheetsEmbed
+    src={LINKS.appsScript.carteraLactanciaSemanaAnterior}
+    title="Campaña Lactancia y Maternas · semana hábil anterior + rankings"
+    height={900}
+  />
+
+  <!-- ============== SOFTWARE DEPARTAMENTO DE CARTERA ============== -->
+  <SectionHeader tone="forest-deep" title="Software Departamento de Cartera" />
+  <section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <li>
+        <ModuleCard
+          title="Cartera Gabriela CJI+"
+          imageSrc="/assets/images/cartera/login-cji-plus.webp"
+          imageAlt="Login CJI+"
+          cta={{
+            label: 'Ingreso CJI+',
+            href: LINKS.gabriela.carteraCjiLogin,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="Jurídico Gabriela"
+          imageSrc="/assets/images/shared/cjinegocios-acceso.webp"
+          imageAlt="Acceso Sistema"
+          cta={{
+            label: 'Jurídico Gabriela',
+            href: LINKS.gabriela.login,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <div class="flex h-full flex-col gap-4">
+          <MediaImage
+            src="/assets/images/cartera/solicitud-calidad.webp"
+            alt="Solicitud de órdenes a calidad"
+            aspect="4/3"
+            rounded="none"
+          />
+          <h3
+            class="text-center font-serif text-2xl font-medium text-forest-900"
+          >
+            Solicitud de Órdenes a Calidad
+          </h3>
+          <div class="mt-auto flex flex-col gap-2">
+            <Button href={LINKS.forms.osTelefonicas} block external>
+              Solicitud OS Telefónicas
+            </Button>
+            <Button href={LINKS.forms.osGeneral} block external>
+              Solicitud OS General
+            </Button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============== ACCESO ALMACENAMIENTO DRIVE (1 botón) ============== -->
+  <MediaSection
+    title="Acceso almacenamiento Drive"
+    imageSrc="/assets/images/shared/drive-logo.webp"
+    imageAlt="Google Drive"
+    ctas={[
+      {
+        label: 'Expedientes Jurídica · Crear',
+        href: LINKS.cji.crearExpediente,
+        external: true,
+      },
+    ]}
+  />
+
+  <!-- ============== TOURES CARTERA ============== -->
+  <SectionHeader tone="forest-deep" title="Toures Cartera" />
+  <section class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <li>
+        <ModuleCard
+          title="Cartera Gabriela"
+          imageSrc="/assets/images/shared/tour-gabriela.webp"
+          imageAlt="Cartera Gabriela · oficina"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.gabriela.carteraTourComercial,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="TV1 Cartera"
+          imageSrc="/assets/images/cartera/tv1.webp"
+          imageAlt="TV1 Cartera"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.sheets.carteraTv1,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="TV2 Cartera"
+          imageSrc="/assets/images/cartera/tv2.webp"
+          imageAlt="TV2 Cartera"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.sheets.carteraTv2,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="TV3 Cartera"
+          imageSrc="/assets/images/cartera/tv3.webp"
+          imageAlt="TV3 Cartera"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.sheets.carteraTv3,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="TV4 Cartera"
+          imageSrc="/assets/images/cartera/tv4.webp"
+          imageAlt="TV4 Cartera"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.sheets.carteraTv4,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+      <li>
+        <ModuleCard
+          title="TV5 Anualidades"
+          imageSrc="/assets/images/cartera/tv5-anualidades.webp"
+          imageAlt="TV5 Anualidades"
+          cta={{
+            label: 'Ver tour',
+            href: LINKS.sheets.carteraTv5Anualidades,
+            variant: 'button',
+            external: true,
+          }}
+        />
+      </li>
+    </ul>
+  </section>
 </PanelLayout>

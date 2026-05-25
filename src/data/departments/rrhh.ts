@@ -5,7 +5,7 @@ export const rrhh: Department = {
   name: 'RRHH',
   description: 'Recursos humanos y bienestar organizacional.',
   accent: 'pink',
-  status: 'under_construction',
+  status: 'active',
   access: 'allowlist',
   staffPhoto: '/staff/rrhh.webp',
   staffPhotoOrientation: 'portrait',

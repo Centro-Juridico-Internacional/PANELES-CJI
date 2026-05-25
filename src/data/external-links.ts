@@ -22,6 +22,12 @@ export const LINKS = {
       'https://gabriela.centrojuridicointernacional.co:41270/juridico/app/frmTableroDependencias.aspx',
     ordenesDelFuncionario:
       'https://gabriela.centrojuridicointernacional.co:41270/juridico/app/frmOrdenesDelFuncionario.aspx',
+    /** Cartera Gabriela CJI+ · login. */
+    carteraCjiLogin:
+      'https://gabriela.centrojuridicointernacional.co:41270/CarteraCJI/login.aspx',
+    /** Cartera Gabriela · Tour Comercial. */
+    carteraTourComercial:
+      'https://gabriela.centrojuridicointernacional.co:41270/CarteraCJI/TourComercial.aspx',
   },
 
   /** Google Sheets compartidos (varios visores/tours). */
@@ -89,6 +95,24 @@ export const LINKS = {
     /** V.Tour Recuperación 2024 (embed). */
     tourRecuperacion2024:
       'https://docs.google.com/spreadsheets/d/1QZZZdy3monpd7do139V6fAA9QtDET2lc_alGr-bGenk/htmlembed?authuser=0',
+    /** RRHH · Reporte diario de retardos (embed). */
+    rrhhRetardosDiarios:
+      'https://docs.google.com/spreadsheets/d/1tUhGdDqeo87f56EsmjOdBC0N3qqOfEAgmphKtNIYh0o/htmlembed?authuser=0',
+    /** Cartera · TV1. */
+    carteraTv1:
+      'https://docs.google.com/spreadsheets/d/1d-K6y_91VWpgSPNmZfVoRwmNmwaTXD1F-J0E47wwQ5g/edit?gid=560128264#gid=560128264',
+    /** Cartera · TV2. */
+    carteraTv2:
+      'https://docs.google.com/spreadsheets/d/1y8r_kJDVLo2RPBkCL7TT9rIzB3sB1bTtNTCC4oR8W8Q/edit?gid=560128264#gid=560128264',
+    /** Cartera · TV3. */
+    carteraTv3:
+      'https://docs.google.com/spreadsheets/d/1e9Pd9fBbMAc-UvGQMiukrA5ZmiOSAHfBZjEhOy57mKo/edit?gid=560128264#gid=560128264',
+    /** Cartera · TV4. */
+    carteraTv4:
+      'https://docs.google.com/spreadsheets/d/14aIy88-NsUZNEisrGPnsCTyQuqRsB9f37GYPSM2vjSw/edit?gid=560128264#gid=560128264',
+    /** Cartera · TV5 Anualidades. */
+    carteraTv5Anualidades:
+      'https://docs.google.com/spreadsheets/d/1mDBOqCftaQXG4xLoV7SgZ98YdkCWizDnTy0vtOYf3UY/edit?gid=673314531#gid=673314531',
   },
 
   /** Google Forms (formularios operativos). */
@@ -118,6 +142,43 @@ export const LINKS = {
     /** Calificar Órdenes (exclusivo líder) · Recuperación. */
     calificarOrdenes:
       'https://docs.google.com/forms/d/e/1FAIpQLSchCvVZFiJkipypVm-BykBQDslrPpMApVpPhpW5V6-vML61bg/viewform',
+    /** Cartera · Registre inventario por tarjeta. */
+    carteraInventarioPorTarjeta:
+      'https://docs.google.com/forms/d/e/1FAIpQLSc9AP_ap0meO63rmSSJzcQNRXo505dasjOI_rHDLCpCOOaKag/viewform?usp=header',
+    /** Cartera · Reporte ingreso normal. */
+    carteraIngresoNormal:
+      'https://docs.google.com/forms/d/e/1FAIpQLSf2z8oDogRJuKr6-bI4JwTcxLjVuoVadAdyWT4n8GfVkmas6g/viewform?usp=header',
+    /** Cartera · Reporte ingreso anual semestral. */
+    carteraIngresoAnualSemestral:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeKnzeluxtEuDA0g6N7cOH-T2iioZhk7pAsNwJylD-Bf1Isdg/viewform?usp=header',
+    /** Cartera · Reporte de novedades (mismo form que módulo novedades campaña). */
+    carteraNovedades:
+      'https://docs.google.com/forms/d/e/1FAIpQLSc-UDEhNc9Lhx4fOXKfkYW9pK1FNGmOh6QqUeGAxmYgqIHKYQ/viewform?usp=header',
+    /** Cartera · Registro campaña (resultado del contacto). */
+    carteraRegistroCampana:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfJBP1rY68Uryt8zxzoLdqJN7DThczjJ8NZgfVXW8B5WI6wmQ/viewform?usp=publish-editor',
+    /** RRHH · Reporte llegadas tarde funcionarios. */
+    rrhhReporteRetardos:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfa_kds9CCqGdTPKIf99hzcVaZeHJAD1Wdt34X2yRsiBc4YiA/viewform?usp=header',
+    /** RRHH · Reporte de permisos y licencias personales. */
+    rrhhPermisosLicencias:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeiVUfwaPTaFmKz0kQAtsZnm-gU8UrC-WrKc5jCFJqlPEr0Tw/viewform?usp=header',
+    /** RRHH · Reporte licencias médicas Jurídica. */
+    rrhhLicenciasMedicas:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfPPy_z4DugS02tHKgP183MJvtKirU44CYBYfeZlZ3H55Sa2w/viewform?usp=header',
+  },
+
+  /** Apps Script web apps internas (CJI). */
+  appsScript: {
+    /** Cartera · Buscar en Relación de Cartera (widget de búsqueda). */
+    carteraBuscarRelacion:
+      'https://script.google.com/a/macros/centrojuridicointernacional.com/s/AKfycbw7uG-9wq7d96XsxRduUGPiCShe2G060vJbNwX17Wv5dzCKTpz1KpJ7PrctcVhIp1p7pA/exec',
+    /** Cartera · Dashboard Campaña Lactancia y Maternas (acumulado mes). */
+    carteraLactanciaDashboard:
+      'https://script.google.com/a/macros/centrojuridicointernacional.com/s/AKfycbxG3pLrXVhWdI_yuYxF7lQoj8sdOUAiW2o7EOGR7Xn1kwOys72O3O8GRnm7N5ugl7LFPA/exec',
+    /** Cartera · Resultado semana hábil anterior + rankings. */
+    carteraLactanciaSemanaAnterior:
+      'https://script.google.com/a/macros/centrojuridicointernacional.com/s/AKfycbyvIJ_npwIwpMFaRK6VV4eiSyj3nVSeyXMfWs-id6O43POaxDLBKPE7OlTYcGpFjrurEg/exec',
   },
 
   /** Documentos / archivos individuales en Drive. */
@@ -142,6 +203,8 @@ export const LINKS = {
     buscarOrden: 'https://centrojuridicointernacional.co/busqueda/',
     crearExpediente: 'https://centrojuridicointernacional.co/crearexpe/',
     portafolio: 'https://centrojuridicointernacional.co/portafolio/',
+    /** Portafolio v2 (usado en hero del panel Cartera). */
+    portafolio2: 'https://centrojuridicointernacional.co/portafolio-2/',
     /** Cartera · detalle de cliente (FREDERIC K). Nota: dominio .com, no .co. */
     cartera:
       'https://www.centrojuridicointernacional.com/cjicartera/home.php?id=2067&p=modules/crm/view/detailCustomer.php',
@@ -168,6 +231,9 @@ export const LINKS = {
   external: {
     whatsappWeb: 'https://web.whatsapp.com/',
     salasVideoConferencia: 'https://zonadeservicioscji.com/funcionarios/',
+    /** RRHH · Cartelera electrónica — editar presentación (insignias). */
+    carteleraElectronicaEdit:
+      'https://docs.google.com/presentation/d/1bNoLibbDHDvrtLGUp2KXUF4EJ9VoMsLIn4BAMShOrXI/edit#slide=id.g14359737804_0_61',
   },
 
   /** Hosts internos del LAN del CJI (no enrutables fuera de la red). */
