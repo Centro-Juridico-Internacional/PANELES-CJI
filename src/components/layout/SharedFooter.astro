@@ -1,42 +1,55 @@
 ---
 const FOOTER_URL = 'https://pagina-principal-cji.vercel.app/shared-footer';
-const FOOTER_ORIGIN = 'https://pagina-principal-cji.vercel.app';
 ---
 
-<div class="w-full" transition:persist="shared-footer">
+<div id="cji-shared-footer-container" transition:persist="shared-footer">
   <iframe
     src={FOOTER_URL}
     title="Pie de página · Centro Jurídico Internacional"
     loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"
     data-shared-footer
-    data-shared-footer-origin={FOOTER_ORIGIN}
-    class="block h-400 w-full border-0 sm:h-325 md:h-238 lg:h-212"></iframe>
+    style="width:100%;border:none;overflow:hidden;display:block;"></iframe>
 </div>
 
+<style>
+  /* Altura de respaldo (≈ alto real del footer) mientras carga el iframe y
+     llega el primer mensaje de redimensión. Fondo oscuro del footer para que
+     no haya parpadeo blanco. El alto final lo fija el propio footer. */
+  #cji-shared-footer-container {
+    width: 100%;
+    min-height: 580px;
+    background-color: #171717;
+  }
+
+  @media (min-width: 768px) {
+    #cji-shared-footer-container {
+      min-height: 450px;
+    }
+  }
+</style>
+
 <script>
+  // El footer compartido (pagina-principal-cji) publica su alto real con
+  //   window.parent.postMessage({ type: 'cji-footer-resize', height }, '*')
+  // en load, resize y vía ResizeObserver. Ajustamos el iframe a ese alto:
+  // sin alto fijo, sin recortes ni espacios en blanco. Validamos que el
+  // mensaje venga exactamente de ESTE iframe (event.source).
   const iframe = document.querySelector<HTMLIFrameElement>(
     '[data-shared-footer]',
   );
-  const expectedOrigin = iframe?.dataset.sharedFooterOrigin;
 
-  if (iframe && expectedOrigin) {
-    // Si la página embebida implementa el handshake
-    // window.parent.postMessage({ type: 'height', value: <px> }, '*'),
-    // ajustamos la altura del iframe automáticamente. Verificamos
-    // origin para evitar que cualquier otra ventana mande mensajes.
+  if (iframe) {
     window.addEventListener('message', (event) => {
-      if (event.origin !== expectedOrigin) return;
+      if (event.source !== iframe.contentWindow) return;
       const data = event.data;
       if (
         typeof data === 'object' &&
         data !== null &&
-        'type' in data &&
-        (data as { type: unknown }).type === 'height' &&
-        'value' in data &&
-        typeof (data as { value: unknown }).value === 'number'
+        (data as { type: unknown }).type === 'cji-footer-resize' &&
+        typeof (data as { height: unknown }).height === 'number'
       ) {
-        iframe.style.height = `${(data as { value: number }).value}px`;
+        iframe.style.height = `${(data as { height: number }).height}px`;
       }
     });
   }
