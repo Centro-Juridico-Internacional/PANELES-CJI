@@ -5,7 +5,7 @@ rules_version = '2';
 //
 // Roles:
 //   - Usuario autorizado: cuenta @centrojuridicointernacional.com verificada.
-//   - Super-admin: email exacto desarrollo1@centrojuridicointernacional.com.
+//   - Super-admin: desarrollo1@ y desarrollo6@centrojuridicointernacional.com.
 //     Único con permisos de escritura sobre `accessControl/*`.
 
 service cloud.firestore {
@@ -19,7 +19,10 @@ service cloud.firestore {
 
     function isSuperAdmin() {
       return isFromAllowedDomain()
-        && request.auth.token.email.lower() == 'desarrollo1@centrojuridicointernacional.com';
+        && request.auth.token.email.lower() in [
+          'desarrollo1@centrojuridicointernacional.com',
+          'desarrollo6@centrojuridicointernacional.com'
+        ];
     }
 
     // Allowlist por panel: accessControl/{panelSlug}/emails/{emailLowercased}.
