@@ -2,6 +2,7 @@ export const ALLOWED_DOMAIN = 'centrojuridicointernacional.com';
 
 export const SUPER_ADMIN_EMAILS: readonly string[] = [
   'desarrollo1@centrojuridicointernacional.com',
+  'desarrollo6@centrojuridicointernacional.com',
 ];
 
 export function isAllowedDomainEmail(
